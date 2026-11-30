@@ -1,5 +1,7 @@
 # Audit teks — Komunikasi Persuasif, mahasiswa A (halaman 1–39)
 
+> **Status historis.** Audit ini mencatat tahap konversi lapisan teks (2026-11-23). Catatan seperti “Catatan konversi (bukan teks asli slide)” atau heading per halaman yang disebut di bawah adalah keadaan artefak staging saat itu. Tampilan web saat ini mengikuti keputusan pemilik 2026-11-26: sumber, catatan konversi, penanda verifikasi, nama kelompok, serta halaman sampul/penutup tidak ditampilkan dan disimpan sebagai komentar kode. Status tampil setiap halaman ada di audit `pertemuan-XX.md` (kolom “Tujuan web”).
+
 ## 1. Identitas dan cakupan
 
 - Jenis pekerjaan: **konversi teks saja**, bukan konversi PDF lengkap atau integrasi portal.

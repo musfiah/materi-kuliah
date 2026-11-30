@@ -12,10 +12,11 @@ Portal akademik statis dengan tampilan platform belajar yang terinspirasi Course
 | [docs/DESIGN.md](docs/DESIGN.md) | Warna, font, ukuran, kelas komponen, layout responsif, aksesibilitas, dan checklist pengujian |
 | [docs/PDF-TO-WEB.md](docs/PDF-TO-WEB.md) | Konversi PDF secara tekstual dan visual tanpa kehilangan isi/gambar, serta contoh prompt |
 | [docs/templates/MATERIAL-AUDIT.md](docs/templates/MATERIAL-AUDIT.md) | Template pemetaan setiap halaman PDF ke bagian web dan aset |
+| [docs/QUIZ-GOOGLE-SHEETS.md](docs/QUIZ-GOOGLE-SHEETS.md) | Pemasangan Google Apps Script untuk menyimpan hasil kuis ke Google Spreadsheet |
 
 Untuk sesi baru, awali prompt dengan:
 
-> Baca `AGENTS.md`, `README.md`, dan `docs/DESIGN.md` sebelum mengedit. Untuk pekerjaan materi/PDF, baca juga `docs/PDF-TO-WEB.md` dan gunakan `docs/templates/MATERIAL-AUDIT.md`. Pertahankan desain biru-putih/Lato yang disetujui. Jangan merangkum atau menghilangkan gambar/informasi tanpa persetujuan. Laporkan cakupan, perubahan, pengujian nyata, serta bagian yang belum terverifikasi.
+> Baca `AGENTS.md`, `README.md`, dan `docs/DESIGN.md` sebelum mengedit. Untuk pekerjaan materi/PDF, baca juga `docs/PDF-TO-WEB.md` dan gunakan `docs/templates/MATERIAL-AUDIT.md`. Pertahankan desain biru-putih/Lato yang disetujui. Tampilan web harus seperti materi pembelajaran: jangan tampilkan sumber/halaman PDF, kata “slide/presentasi”, catatan konversi, atau nama kelompok; simpan sebagai komentar kode dan audit. Jangan merangkum atau menghilangkan gambar/informasi tanpa persetujuan. Laporkan cakupan, perubahan, pengujian nyata, serta bagian yang belum terverifikasi.
 
 Tidak semua agent/editor otomatis memuat `AGENTS.md`; rujukan eksplisit pada prompt tetap diperlukan. Aturan ini memandu kerja, bukan jaminan kepatuhan setiap model.
 
@@ -53,7 +54,7 @@ materi-kuliah/
 │       │   └── exams.js             # Panduan & soal UTS maupun UAS
 │       ├── komunikasi-persuasif/
 │       │   ├── meetings.js          # Modul materi per pertemuan Komunikasi Persuasif
-│       │   ├── quizzes.js           # Modul kuis evaluasi Komunikasi Persuasif
+│       │   ├── quizzes.js           # Satu kuis mata kuliah (dikirim ke Google Spreadsheet)
 │       │   └── exams.js             # Modul UTS & UAS Komunikasi Persuasif
 │       └── manajemen-media-penyiaran/   # meetings.js, quizzes.js, exams.js
 ├── perkembangan-teknologi-komunikasi/
@@ -82,12 +83,13 @@ Untuk konversi berikutnya, buat `assets/media/<slug>/pertemuan-XX/` bagi aset pu
 Buka berkas `data/courses/<nama-matkul>/meetings.js`, lalu tambahkan objek pertemuan baru ke dalam array `meetings`:
 
 ```javascript
+// Sumber: materi dosen hlm. 1-11 (asal halaman ditulis sebagai komentar, tidak ditampilkan)
 {
     number: 1,
     code: 'KP-01',
     badge: 'Pertemuan 1',
     title: 'Judul Materi Pertemuan',
-    subtitle: 'Ringkasan singkat pokok bahasan pertemuan ini.',
+    subtitle: 'Ringkasan singkat pokok bahasan (opsional; jangan diisi keterangan sumber).',
     readingTime: '7 menit baca',
     sections: [
         { id: 'p1-pengantar', label: 'Pengantar Konsep' },
@@ -97,9 +99,12 @@ Buka berkas `data/courses/<nama-matkul>/meetings.js`, lalu tambahkan objek perte
         <p class="editorial-lead" id="p1-pengantar">Paragraf pembuka...</p>
         <h2 id="p1-teori">Subjudul Materi</h2>
         <p>Penjelasan materi...</p>
+        <!-- Catatan konversi: simpan di komentar HTML seperti ini, bukan sebagai teks yang tampil. -->
     `
 }
 ```
+
+Tampilan harus seperti materi pembelajaran (keputusan pemilik 2026-11-26): jangan tampilkan keterangan sumber/halaman PDF, kata yang menunjukkan asal slide/presentasi, catatan konversi, penanda “perlu verifikasi”, nama/label kelompok, atau slide sampul/anggota/penutup/tanya jawab. Simpan semua itu sebagai komentar dan di audit `docs/content/<slug>/`.
 
 ### 2. Mengisi Kuis Mata Kuliah
 Setiap mata kuliah memiliki **satu** kuis. Buka `data/courses/<nama-matkul>/quizzes.js` dan tambahkan soal ke kunci `99` (bukan nomor pertemuan):
@@ -133,10 +138,10 @@ Buka berkas `data/courses/<nama-matkul>/exams.js`, ubah `available: true` pada o
 
 ## Status materi dan batas dokumentasi
 
-- Manajemen Media Penyiaran dikonversi dari tiga PDF (172 halaman) menjadi 9 pertemuan (pembagian per topik disetujui pemilik) dan satu kuis pilihan ganda; nama/NIM mahasiswa tidak dipublikasikan. Audit di [docs/content/manajemen-media-penyiaran/](docs/content/manajemen-media-penyiaran/README.md).
+- Manajemen Media Penyiaran dikonversi dari empat PDF (201 halaman) menjadi 10 pertemuan (pembagian per topik disetujui pemilik; Pertemuan 10 dari materi tambahan) dan satu kuis pilihan ganda; nama/NIM mahasiswa tidak dipublikasikan. Audit di [docs/content/manajemen-media-penyiaran/](docs/content/manajemen-media-penyiaran/README.md).
 - `lawas/` berisi arsip halaman lama Perkembangan Teknologi Komunikasi (desain dan konten sebelum portal baru), disalin apa adanya dari commit `a322234`. Halaman ini terbit di GitHub Pages tetapi tidak ditautkan dari portal; tidak mengikuti `docs/DESIGN.md` dan **tidak boleh diubah** atau dijadikan acuan desain. Materinya belum dibandingkan dengan modul data yang baru.
 
-- Modul data Perkembangan Teknologi Komunikasi memuat lima pertemuan hasil pekerjaan sebelumnya. Keberadaan data tersebut **bukan bukti seluruh halaman/gambar PDF sudah diaudit lengkap**; belum ada audit per halaman pada struktur dokumentasi ini.
+- Modul data Perkembangan Teknologi Komunikasi memuat Pertemuan 1–5 hasil pekerjaan sebelumnya dan Pertemuan 6 dari materi tambahan (61 halaman, diaudit per halaman di [docs/content/perkembangan-teknologi-komunikasi/](docs/content/perkembangan-teknologi-komunikasi/README.md)). Keberadaan data tersebut **bukan bukti seluruh halaman/gambar PDF sudah diaudit lengkap**; belum ada audit per halaman pada struktur dokumentasi ini.
 - Komunikasi Persuasif sudah dikonversi dari tiga PDF (127 halaman) menjadi 8 pertemuan dan satu kuis review UAS, dengan audit per halaman di [docs/content/komunikasi-persuasif/](docs/content/komunikasi-persuasif/README.md). Izin publikasi disetujui pemilik; beberapa butir isi yang tidak jelas di sumber masih menunggu jawaban dosen.
 - Metadata yang sudah ada di kode tidak otomatis berarti sudah diverifikasi terhadap sumber. Periksa kembali SKS, semester, jadwal, atribusi, dan ketentuan ujian saat audit materi.
-- Komponen bacaan, tabel, studi kasus, dan langkah sudah ada. Gambar materi memakai `.lesson-figure`, `.figure-grid`, `.figure-description`, dan `.source-note` di `main.css` (termasuk aturan cetak). Belum ada komponen diagram interaktif atau konversi otomatis.
+- Komponen bacaan, tabel, studi kasus, dan langkah sudah ada. Gambar materi memakai `.lesson-figure`, `.figure-grid`, dan `.figure-description` di `main.css` (termasuk aturan cetak). `.source-note` masih ada di CSS tetapi tidak dipakai untuk keterangan sumber/catatan konversi di tampilan. Belum ada komponen diagram interaktif atau konversi otomatis.

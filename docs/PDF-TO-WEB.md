@@ -21,13 +21,13 @@ PDF adalah representasi halaman, bukan struktur presentasi asli. Satu diagram mu
 | Animasi, transisi, audio/video tertanam PPT | Tidak diasumsikan tersimpan dalam PDF. Minta PPTX/media asli jika diperlukan; jangan mengaku memulihkan interaksi asli dari halaman statis |
 | Elemen dekoratif, nomor halaman berulang | Boleh disederhanakan dengan alasan tercatat dalam audit, selama tidak membawa informasi pembelajaran |
 
-Jika teks berupa scan atau hasil OCR, periksa ejaan, nama, angka, simbol, dan urutan baca dengan halaman visual. Teks tidak terbaca harus ditandai **perlu verifikasi**, bukan dilengkapi lewat tebakan.
+Jika teks berupa scan atau hasil OCR, periksa ejaan, nama, angka, simbol, dan urutan baca dengan halaman visual. Teks tidak terbaca harus ditandai **perlu verifikasi** di komentar kode dan audit (tampilan cukup “…”), bukan dilengkapi lewat tebakan.
 
 ## 2. Dua lapisan desain: portal tetap, presentasi materi adaptif
 
 ### Lapisan A — identitas portal, wajib konsisten
 
-Header, navigasi, kartu mata kuliah, sidebar, tab, tombol, font antarmuka, lebar bacaan, pengatur teks, kuis, dan cetak mengikuti `DESIGN.md`. Menambah PDF bukan alasan mengganti tema situs.
+Header, navigasi, kartu mata kuliah, sidebar, tab, tombol, font antarmuka, lebar bacaan, kuis, dan cetak mengikuti `DESIGN.md`. Menambah PDF bukan alasan mengganti tema situs.
 
 ### Lapisan B — bentuk penyajian materi, mengikuti makna slide
 
@@ -43,7 +43,7 @@ Pertahankan pengelompokan, urutan, penekanan bermakna, hubungan sebab-akibat, al
 | Penjelasan bertahap | Boleh memakai `details/summary` jika memang membantu; informasi tetap dapat ditemukan, diakses keyboard, dan disertakan dalam cetak |
 | Grafik dengan legenda warna | Warna sumber dipertahankan; jangan membirukan seluruh seri grafik demi tema portal |
 
-**Interaktif bukan berarti dekoratif:** panah, label, legenda, contoh, dan relasi konsep lebih penting daripada animasi. Jangan menambahkan kuis, simulasi, atau jawaban baru tanpa ruang lingkup yang mengizinkannya. Materi tambahan yang disetujui harus diberi label jelas sebagai tambahan, bukan isi asli dosen.
+**Interaktif bukan berarti dekoratif:** panah, label, legenda, contoh, dan relasi konsep lebih penting daripada animasi. Jangan menambahkan kuis, simulasi, atau jawaban baru tanpa ruang lingkup yang mengizinkannya. Materi tambahan yang disetujui harus dicatat sebagai tambahan (bukan isi asli dosen) di komentar kode dan audit; tampilannya tetap rapi tanpa label catatan konversi.
 
 ## 3. Struktur sumber, aset, dan audit
 
@@ -116,7 +116,7 @@ Sanitasi SVG/HTML yang diambil dari sumber; jangan memasukkan script, handler, a
 
 **Tampilan profesional:** halaman tidak menampilkan sumber/halaman PDF, kata “slide/presentasi”, catatan konversi, nama kelompok, atau slide sampul/anggota/penutup/tanya jawab (keputusan pemilik 2026-11-26). Simpan semua itu sebagai komentar `<!-- … -->` di `content` atau komentar `//` di data, dan di audit.
 
-**Komponen gambar:** `main.css` menyediakan `.lesson-figure`, `.figure-grid`, `.figure-description`, dan `.source-note` (ditambahkan dan diuji pada konversi Komunikasi Persuasif, termasuk aturan cetak). Belum ada komponen diagram interaktif; jangan mengklaimnya tersedia.
+**Komponen gambar:** `main.css` menyediakan `.lesson-figure`, `.figure-grid`, dan `.figure-description` (ditambahkan dan diuji pada konversi Komunikasi Persuasif, termasuk aturan cetak). `.source-note` masih ada di CSS tetapi tidak dipakai untuk keterangan sumber atau catatan konversi di tampilan. Belum ada komponen diagram interaktif; jangan mengklaimnya tersedia.
 
 ### F. Kuis, UTS/UAS, dan mata kuliah baru
 
@@ -130,7 +130,7 @@ Sanitasi SVG/HTML yang diambil dari sumber; jangan memasukkan script, handler, a
 
 1. Bandingkan HTML dan visual dengan PDF asli halaman demi halaman, bukan hanya dengan hasil ekstraksi teks.
 2. Pastikan semua halaman cakupan ada pada audit; seluruh visual informatif punya tujuan web dan status verifikasi.
-3. Periksa seluruh path aset, pencatatan Git, alt/caption, tautan sumber, dan kelengkapan daftar pustaka.
+3. Periksa seluruh path aset, pencatatan Git, alt/caption, tautan sumber, dan kelengkapan daftar pustaka. Pastikan tampilan tidak memuat keterangan sumber/halaman, kata “slide/presentasi”, catatan konversi, atau nama kelompok.
 4. Jalankan `node --check` untuk semua JavaScript yang berubah; lakukan pengujian browser sesuai [checklist desain](DESIGN.md).
 5. Uji desktop, ponsel 390 px, zoom browser 200%, keyboard, daftar isi, navigasi pertemuan, kuis, dan cetak PDF. Diagram tetap terbaca; scroll tabel tidak menyebabkan seluruh halaman melebar.
 6. Pastikan gaya cetak tidak memotong diagram/gambar atau menghilangkan isi yang tersembunyi di komponen interaktif.

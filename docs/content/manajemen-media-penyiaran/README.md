@@ -1,6 +1,6 @@
 # Konversi Manajemen Media Penyiaran — ringkasan dan validasi
 
-Status: **dikonversi dan diintegrasikan ke portal (9 pertemuan + kuis pilihan ganda); beberapa butir isi perlu verifikasi**.
+Status: **dikonversi dan diintegrasikan ke portal (10 pertemuan + kuis pilihan ganda); beberapa butir isi perlu verifikasi (dicatat di komentar kode dan audit, tidak ditampilkan di web)**.
 
 ## Sumber lokal
 
@@ -9,8 +9,9 @@ Status: **dikonversi dan diintegrasikan ke portal (9 pertemuan + kuis pilihan ga
 | dosen | Manajemen Media Penyiaran all materi_versi dosen.pdf | 34 | 9aab75c55660aee95e7b8c38681cd0c653c3797a59031cfb6030747f0c6b3150 |
 | mahasiswa | Manajemen Media Penyiaran all materi_versi mahasiswa.pdf | 134 | d3be549f742a86b194a0003ee15e3f21e06160000b69d44fc1dc02d215b42649 |
 | quiz | Soal Quiz Pilihan Ganda MMP.pdf | 4 | 22a189859bc5ccbc45fd934d7617e520f3bb9ee75f20a92f7614128557688115 |
+| tambahan | MMP tambahan.pdf (ditambahkan 2026-11-30) | 29 | 50f303110e5da60940508cfad569dd6b6f106d9d793a6c48278aac615edd97ca |
 
-Total **172 halaman**, semuanya dipetakan (168 halaman materi + 4 halaman kuis).
+Total **201 halaman**, semuanya dipetakan (197 halaman materi + 4 halaman kuis).
 
 ## Pembagian pertemuan (usulan per topik, disetujui pemilik 2026-11-23)
 
@@ -25,6 +26,7 @@ Total **172 halaman**, semuanya dipetakan (168 halaman materi + 4 halaman kuis).
 | 7 Tata kelola dan regulasi penyiaran digital | — | 71–87 | [pertemuan-07.md](pertemuan-07.md) |
 | 8 Manajemen televisi | 20–25 | 88–109 | [pertemuan-08.md](pertemuan-08.md) |
 | 9 Manajemen radio dan diskusi tugas kelompok | 27–34 | 110–134 | [pertemuan-09.md](pertemuan-09.md) |
+| 10 Mediamorphosis, OTT, dan R&D dalam industri media | materi tambahan 1–29 (pertemuan baru, keputusan pemilik 2026-11-30) | — | [pertemuan-10.md](pertemuan-10.md) |
 | Kuis pilihan ganda | quiz 1–4 | | [kuis.md](kuis.md) |
 
 Alur: ekstraksi teks/inventaris gambar lokal (PyMuPDF) → render dan pemeriksaan visual setiap halaman → `extracted/*-final.json` dan `*-audit.json` (lokal, diabaikan Git) → dirakit ke `data/courses/manajemen-media-penyiaran/meetings.js`. Tidak ada layanan eksternal.
@@ -33,9 +35,9 @@ Aset publik: **34 berkas** (sekitar 2,6 MB) di `assets/media/manajemen-media-pen
 
 ## Keputusan pemilik yang diterapkan
 
-- Nama dan NIM mahasiswa **tidak dipublikasikan**; foto orang ditampilkan tanpa nama atas permintaan pemilik (“fokus ke materinya saja”). Halaman terdampak: mahasiswa 1, mahasiswa 21, mahasiswa 57, mahasiswa 72, mahasiswa 74, mahasiswa 75, mahasiswa 90, mahasiswa 111. Setiap penghilangan diberi catatan konversi di web dan dicatat per halaman.
+- Nama dan NIM mahasiswa **tidak dipublikasikan**; foto orang ditampilkan tanpa nama atas permintaan pemilik (“fokus ke materinya saja”). Halaman terdampak: mahasiswa 1, mahasiswa 21, mahasiswa 57, mahasiswa 72, mahasiswa 74, mahasiswa 75, mahasiswa 90, mahasiswa 111. Penghilangan dicatat sebagai komentar kode dan di audit per halaman; tidak ada catatan yang ditampilkan di web.
 - Metadata katalog disamakan dengan mata kuliah lain (KPI-MMP, 3 SKS, Gasal 2026/2027) atas instruksi pemilik; tidak tercantum di PDF.
-- Kuis ditampilkan di tab Kuis dan tab UAS.
+- Kuis ditampilkan di tab Kuis dan tab UAS (daftar soal tanpa kunci); jawaban dikirim ke Google Spreadsheet tanpa menampilkan skor.
 
 ## Hal yang perlu dikonfirmasi
 
@@ -56,7 +58,7 @@ Aset publik: **34 berkas** (sekitar 2,6 MB) di `assets/media/manajemen-media-pen
    - mahasiswa 37 (P5): Relasi label 'TEMUAN UTAMA' dengan kotak oranye 'Berubah: multiple ASO' disimpulkan dari kedekatan visual; perlu verifikasi.
    - mahasiswa 37 (P5): Poster memuat foto pejabat Kominfo (tokoh publik) di layar televisi; poster kampanye pemerintah dipertahankan sebagai visual informatif — izin publikasi poster perlu dikonfirmasi pemilik portal.
    - mahasiswa 41 (P5): Teks tersembunyi 'RELASI INFORMASI' pada lapisan teks; tidak tampil di slide.
-   - mahasiswa 43 (P3): Label 'Innovative Business Development Plan' kemungkinan teks bawaan templat; tetap ditampilkan dengan catatan konversi.
+   - mahasiswa 43 (P3): Label 'Innovative Business Development Plan' kemungkinan teks bawaan templat; halaman sampul ini kini disembunyikan dari tampilan.
    - mahasiswa 44 (P3): Sumber infografik tidak dicantumkan pada slide (gaya visual mirip laporan berita tahunan, tetapi tidak diklaim). Izin publikasi infografik pihak ketiga perlu dikonfirmasi pemilik portal.
    - mahasiswa 44 (P3): Resolusi asli gambar tertanam hanya 814x360 px; label kecil masih terbaca tetapi tidak tajam.
    - mahasiswa 48 (P3): Slide tanpa judul utama; heading memakai label 'Tantangan yang Masih Harus Dihadapi'.
@@ -67,8 +69,8 @@ Aset publik: **34 berkas** (sekitar 2,6 MB) di `assets/media/manajemen-media-pen
    - mahasiswa 71 (P7): Halaman ini secara visual dan topik merupakan kesimpulan presentasi Kelompok 7 (halaman 56-70), tetapi dipetakan ke Pertemuan 7 sesuai keputusan pemilik; ditandai dengan catatan konversi.
    - mahasiswa 80 (P7): Baris 1 kolom Contoh Penerapan ('Menyesuaikan konten berdasarkan ...') dan baris 3 kolom Dasar Segmentasi ('... atau keterikatan ...') serta Contoh Penerapan ('... berdasarkan ...') terpotong oleh batas kotak tabel; lapisan teks hanya memuat potongan huruf ('k', 'i', 'k il i'). Perlu file asli untuk melengkapi.
    - mahasiswa 80 (P7): Tahun sitasi 'Khasanah' pada baris 1 tidak tercantum.
-   - mahasiswa 83 (P7): Foto ruang sidang dilewati sebagai ilustrasi; dapat ditambahkan jika pemilik menganggapnya informatif dan izinnya jelas.
-   - mahasiswa 84 (P7): Foto promosi sinetron dilewati karena hak cipta dan adanya anak dalam foto; perlu keputusan pemilik bila ingin ditampilkan.
+   - mahasiswa 83 (P7): Foto ruang sidang — awalnya dilewati, kini ditampilkan atas permintaan pemilik (2026-11-23).
+   - mahasiswa 84 (P7): Foto promosi sinetron — awalnya dilewati (hak cipta, ada anak), kini ditampilkan atas permintaan pemilik (2026-11-23).
    - mahasiswa 93 (P8): Ejaan sumber "Lembaga Penyuaran Swasta" dipertahankan (kemungkinan salah ketik "Penyiaran").
    - mahasiswa 95 (P8): "Pada Modal" dipertahankan sesuai sumber (kemungkinan maksudnya "Padat Modal").
    - mahasiswa 95 (P8): "pengiklanan" dipertahankan sesuai sumber.
@@ -94,7 +96,7 @@ Dijalankan 2026-11-23 di `python3 -m http.server` lokal + Chrome headless (CDP):
 | Perakitan: ID unik, `sections` cocok, `<img>` ada, alt terisi, ukuran cocok, path relatif; tidak ada string angka ≥8 digit (NIM) | Lulus (177 bagian, 34 gambar, 0 aset yatim) |
 | `git check-ignore` aset publik | Tidak ada yang diabaikan |
 | Pertemuan 1–9 pada 1440 / 768 / 390 px | Tidak ada overflow; 0 gambar rusak/melebar; 0 tautan TOC rusak; TOC samping di 1440 |
-| Ukuran teks A+ (390 px), perkiraan zoom 200% | Tidak ada overflow |
+| Ukuran teks A+ (390 px; fitur pengatur teks dihapus 2026-11-23, kini diganti zoom browser), perkiraan zoom 200% | Tidak ada overflow |
 | Kuis: semua benar / semua salah / campuran / belum lengkap | 100 / 0 / 70 / form ditolak |
 | Tab UAS → tombol kuis, UTS belum tersedia, katalog 3 mata kuliah, link lama `manajemen-media-penyiaran/`, regresi mata kuliah lain | Berfungsi |
 | Konsol | Hanya 404 `favicon.ico` (sudah ada sebelumnya) |
@@ -111,3 +113,10 @@ Atas permintaan pemilik, tampilan web dibuat seperti materi pembelajaran, bukan 
 - Pemetaan halaman di tabel audit tetap berlaku sebagai jejak sumber; ID bagian yang disembunyikan atau digabung tidak lagi muncul di daftar isi.
 - Kesimpulan new media (mahasiswa hlm. 71) dipindah ke akhir Pertemuan 6 karena merupakan penutup topik new media.
 - Meme penutup (hlm. 19, bertuliskan “…presentasinya sudah…”) dan foto perpustakaan pada slide tanya jawab (hlm. 42) ikut tersembunyi bersama bagian penutup/tanya jawabnya; asetnya tetap ada di `assets/media/`.
+
+## Pembaruan 2026-11-30 — materi tambahan
+
+- `MMP tambahan.pdf` (29 halaman) dikonversi menjadi **Pertemuan 10: Mediamorphosis, OTT, dan R&D dalam Industri Media**: 25 bagian tampil, hlm. 20–22 digabung ke bagian hlm. 19 (judul sama), hlm. 12 (pembatas topik tanpa isi) disembunyikan. Tidak ada aset gambar: seluruh citra tertanam hanya bayangan kartu/garis aksen templat. Audit: [pertemuan-10.md](pertemuan-10.md).
+- Perlu konfirmasi pemilik: penyusun dan izin publikasi materi tambahan (PDF tanpa nama penyusun; hlm. 12–29 memakai templat berbeda); nomor cetak melompat dari 8 ke 11 (kemungkinan dua halaman asli tidak ikut); ejaan “Morrisan”; urutan kategori adopter yang berbeda dari urutan baku Rogers; tidak ada daftar pustaka.
+- Kuis mata kuliah belum memuat soal dari materi tambahan (sumber kuis tidak berubah).
+- Validasi 2026-11-30 (server lokal + Chrome headless): `node --check` `meetings.js` dan `courses-registry.js` lulus; Pertemuan 1–10 pada 1440 dan 390 px tanpa overflow horizontal, tanpa gambar rusak, tanpa tautan daftar isi rusak, dan tanpa teks sumber/slide/catatan konversi di tampilan; Pertemuan 10 menampilkan 25 bagian di daftar isi; katalog menunjukkan 10 pertemuan; konsol bersih.

@@ -82,7 +82,7 @@ Gunakan nama berikut persis seperti implementasi. Kelas memberi gaya, tetapi tid
 
 Renderer membungkus `meeting.content` dan `examData.content` dengan `.academic-prose`. Isi data tidak perlu menduplikasi header, sidebar, kerangka portal, atau pembungkus prosa tersebut. ID heading harus unik dan sesuai dengan tautan daftar isi pada `meeting.sections`.
 
-Jangan memakai kelas utility Tailwind atau menganggap nama kelas dari contoh/desain lain tersedia. Untuk kebutuhan baru, periksa CSS terlebih dahulu. Gambar materi memakai `figure.lesson-figure` (gambar responsif, caption, tidak terpotong saat cetak), `.figure-grid` untuk beberapa gambar berdampingan, `.figure-description` untuk uraian teks visual kompleks, dan `.source-note` untuk sumber/catatan konversi. **Komponen diagram interaktif belum tersedia**: jika diperlukan, implementasikan kelas semantik yang dapat digunakan ulang dan tambahkan definisinya secara eksplisit ke CSS bersama dalam tugas yang mengizinkan perubahan itu. Jangan menyebut kelas yang belum didefinisikan sebagai fitur yang sudah bekerja; jangan menambah gaya satu kali yang hanya cocok untuk satu PDF.
+Jangan memakai kelas utility Tailwind atau menganggap nama kelas dari contoh/desain lain tersedia. Untuk kebutuhan baru, periksa CSS terlebih dahulu. Gambar materi memakai `figure.lesson-figure` (gambar responsif, caption, tidak terpotong saat cetak), `.figure-grid` untuk beberapa gambar berdampingan, `.figure-description` untuk uraian teks visual kompleks. Sumber dan catatan konversi tidak ditampilkan; simpan sebagai komentar kode (`.source-note` masih ada di CSS tetapi tidak dipakai untuk itu). **Komponen diagram interaktif belum tersedia**: jika diperlukan, implementasikan kelas semantik yang dapat digunakan ulang dan tambahkan definisinya secara eksplisit ke CSS bersama dalam tugas yang mengizinkan perubahan itu. Jangan menyebut kelas yang belum didefinisikan sebagai fitur yang sudah bekerja; jangan menambah gaya satu kali yang hanya cocok untuk satu PDF.
 
 ## Kesetiaan isi PDF dan konsistensi portal
 
@@ -128,6 +128,7 @@ Untuk perubahan UI, CSS, renderer, atau materi yang memengaruhi tata letak, laku
 - **Keyboard:** uji Tab/Shift+Tab, Enter/Space pada kontrol yang sesuai, Escape pada drawer, skip link, fokus terlihat, pemilihan radio, dan pengiriman kuis tanpa mouse.
 - **Bacaan:** uji zoom browser 200%, kontras, dan reduced motion. Periksa pratinjau cetak, termasuk tabel dan gambar.
 - **Isi:** bandingkan hasil dengan PDF untuk label, data, kutipan, diagram, legenda, dan makna warna; periksa tautan serta target TOC.
+- **Tampilan bersih:** pastikan halaman tidak menampilkan keterangan sumber/halaman PDF, kata “slide/presentasi”, catatan konversi, penanda “perlu verifikasi”, nama/label kelompok, atau slide sampul/anggota/penutup/tanya jawab; semua itu hanya ada di komentar kode dan audit.
 - **Kuis:** uji identitas kosong, NIM non-angka, soal belum lengkap (ditolak), endpoint kosong (pesan belum aktif), kiriman berhasil, NIM duplikat, dan gangguan koneksi. Pastikan payload berisi skor yang benar (semua benar 100, semua salah 0, campuran sesuai pembulatan) dan tidak ada skor/kunci yang tampil di halaman.
 - **Regresi portal:** buka katalog, materi, kuis, panduan UTS/UAS, dan status belum tersedia; periksa navigasi sebelumnya/berikutnya, tombol kembali/maju browser, serta tautan/aset relatif.
 

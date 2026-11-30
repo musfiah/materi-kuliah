@@ -32,7 +32,7 @@ Status teks/visual: **Belum / Diperiksa / Perlu verifikasi**. Status hasil: **Be
 
 | Sumber | Halaman PDF / nomor slide | Seluruh isi penting & relasi visual | Tujuan web (file, pertemuan, ID bagian) | ID aset/visual | Teks diperiksa | Visual diperiksa | Status hasil & alasan penanganan |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| [alias] | [halaman] | [teks, contoh, pertanyaan, tabel, diagram, catatan kaki, sumber] | [tujuan] | [ID atau tidak ada] | Belum | Belum | Belum |
+| [alias] | [halaman] | [teks, contoh, pertanyaan, tabel, diagram, catatan kaki, sumber] | [tujuan + status tampil: tampil / digabung / disembunyikan (sampul, anggota, penutup, tanya jawab) sebagai komentar] | [ID atau tidak ada] | Belum | Belum | Belum |
 
 ### Rekap cakupan
 
@@ -63,6 +63,7 @@ Catat dimensi/resolusi/crop jika dibutuhkan untuk mengulang ekstraksi. Aset haru
 - Relasi visual dan warna bermakna yang dipertahankan:
 - Alasan ekstrak/crop/rekonstruksi tiap visual:
 - Informasi yang digabung atau dipindah, dan rujukan asalnya:
+- Tampilan profesional: bagian yang disembunyikan (sampul/anggota/penutup/tanya jawab/pembatas), judul yang digabung, dan lokasi komentar kode yang menyimpan sumber serta catatan konversi:
 - Komponen/gaya baru yang benar-benar diimplementasikan dan diuji (bukan sekadar usulan):
 - Interaksi tambahan jika diminta, dan alasan pedagogisnya:
 - Bagian yang perlu sumber PPTX/media asli, jika ada:
@@ -94,7 +95,8 @@ Tuliskan **perintah/langkah, hasil aktual, dan batasannya**. Tanda centang tanpa
 | Zoom browser 200% | [langkah] | [overflow/keterbacaan] | Belum |
 | Keyboard, fokus, daftar isi, alt/caption | [langkah] | [hasil] | Belum |
 | Navigasi pertemuan, URL langsung/refresh/link lama | [URL relatif yang diuji] | [hasil] | Belum |
-| Kuis benar/salah, skor dan pembahasan | [skenario terkait] | [hasil] | Belum |
+| Kuis: identitas/soal wajib, kiriman ke Spreadsheet, NIM duplikat, skor terkirim benar, tidak ada skor/kunci tampil | [skenario terkait] | [hasil] | Belum |
+| Tampilan bersih: tanpa sumber/halaman PDF, kata slide/presentasi, catatan konversi, nama kelompok | [pemindaian teks tampil] | [hasil] | Belum |
 | Cetak/simpan PDF | [halaman/visual/tabel/komponen terbuka] | [hasil] | Belum |
 | Keamanan path GitHub Pages project site | [base path yang diuji] | [hasil] | Belum |
 

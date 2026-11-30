@@ -12,7 +12,7 @@ window.PortalData.courses['komunikasi-persuasif'] =
     window.PortalData.courses['komunikasi-persuasif'] || {};
 
 window.PortalData.courses['komunikasi-persuasif'].meetings = [
-    // Sumber: materi dosen hlm. 1-11, 14-19
+    // Sumber: materi dosen hlm. 1-11, 14-19; TEORI KOMUNIKASI PERSUASIF.pdf hlm. 1-8 (hlm. 9 penutup disembunyikan)
     {
         number: 1,
         code: "KP-01",
@@ -33,7 +33,15 @@ window.PortalData.courses['komunikasi-persuasif'].meetings = [
             { id: "kp-dosen-p016", label: "Social Judgment Theory (SJT)" },
             { id: "kp-dosen-p017", label: "3 zona sikap audiens" },
             { id: "kp-dosen-p018", label: "Pernyataan tentang keterbukaan" },
-            { id: "kp-dosen-p019", label: "Contoh dalam pertemanan" }
+            { id: "kp-dosen-p019", label: "Contoh dalam pertemanan" },
+            { id: "kp-teori-p001", label: "Teori Komunikasi Persuasif" },
+            { id: "kp-teori-p002", label: "Teori Konsistensi Kognitif dalam Persuasi" },
+            { id: "kp-teori-p003", label: "Mengurangi Disonansi dan Langkah Strategi Persuasif" },
+            { id: "kp-teori-p004", label: "Konsep Dasar Social Judgment Theory (SJT)" },
+            { id: "kp-teori-p005", label: "Ego-Involvement dan Asimilasi–Kontras" },
+            { id: "kp-teori-p006", label: "Penerapan Social Judgment Theory" },
+            { id: "kp-teori-p007", label: "Konsep dan Penerapan Teori Fungsional dalam Komunikasi Persuasif" },
+            { id: "kp-teori-p008", label: "Dua Alasan/Fungsi Tambahan (Ezi Hendri)" }
         ],
         content: `
 <!-- Bagian kp-dosen-p001 disembunyikan (sampul/anggota/penutup/tanya jawab): Komunikasi Persuasif Oleh: Musfiah Saidah, M. Si --><h2 id="kp-dosen-p002">Definisi komunikasi persuasif</h2>
@@ -103,6 +111,94 @@ window.PortalData.courses['komunikasi-persuasif'].meetings = [
 <li><strong>Kamu yang kadang terbuka, kadang tidak:</strong> “Tergantung masalahnya sih.”</li>
 <li><strong>Kamu yang sangat menjaga privasi:</strong> “Nggak semua masalah harus diceritakan.”</li>
 </ul>
+<!-- Sumber: TEORI KOMUNIKASI PERSUASIF.pdf hlm. 1-9 (SHA-256 62317e95…), digabung ke Pertemuan 1 atas keputusan pemilik 2026-11-30. Audit: docs/content/komunikasi-persuasif/pertemuan-01.md -->
+<h2 id="kp-teori-p001">Teori Komunikasi Persuasif</h2>
+<p class="editorial-lead">Kajian konsep dan penerapan Teori Konsistensi Kognitif, Social Judgment Theory, serta Teori Fungsional.</p>
+<!-- hlm. 1: sampul; judul dan subjudul dijadikan pengantar bagian. -->
+
+<h2 id="kp-teori-p002">Teori Konsistensi Kognitif dalam Persuasi</h2>
+<div class="academic-box">
+<span class="academic-box-header">Gagasan inti</span>
+<p>Individu punya dorongan psikologis untuk menjaga keselarasan antar kognisinya: keyakinan, opini, pengetahuan, evaluasi, dan kesadaran atas perilakunya.</p>
+<p>Ketidakselarasan menimbulkan ketegangan yang mendorong perubahan sikap, penyesuaian perilaku, atau pencarian pembenaran.</p>
+<p>Bersifat subjektif dan motivasional, bukan sekadar logika formal.</p>
+</div>
+<!-- Koreksi salah ketik sumber: "seladar" menjadi "sekadar". -->
+<div class="concept-list">
+<div class="concept-item"><p><span class="concept-index">1</span><strong>Disonansi Kognitif</strong></p><p>Ketegangan saat dua kognisi bertentangan atau perilaku tidak sejalan dengan keyakinan (Festinger). Makin kuat bila menyangkut konsep diri.</p></div>
+<div class="concept-item"><p><span class="concept-index">2</span><strong>Keseimbangan Kognitif</strong></p><p>Hubungan antara diri (P), orang lain (O), dan isu (X) yang positif atau negatif. Pola tak selaras mendorong pemulihan keseimbangan (Heider).</p></div>
+<div class="concept-item"><p><span class="concept-index">3</span><strong>Dinamika Keyakinan &amp; Kognisi Sosial</strong></p><p>Kajian kontemporer tentang keterkaitan antar keyakinan, pembaruan kepercayaan (belief updating), dan mengapa orang mempertahankan keyakinan lama.</p></div>
+</div>
+<!-- Koreksi salah ketik sumber: "koynisi" menjadi "kognisi", "se jalan" menjadi "sejalan", "Makinkuat" menjadi "Makin kuat", "orang lain (01, dan isu (X)" menjadi "orang lain (O), dan isu (X)" sesuai model P-O-X Heider. -->
+
+<h2 id="kp-teori-p003">Mengurangi Disonansi dan Langkah Strategi Persuasif</h2>
+<!-- Judul bagian dirumuskan dari dua judul kolom pada sumber. -->
+<h3>Cara audiens mengurangi disonansi</h3>
+<ol>
+<li><strong>Mengubah sikap atau keyakinan:</strong> sikap lama ditinjau ulang agar selaras dengan informasi baru.</li>
+<li><strong>Mengubah perilaku:</strong> tindakan disesuaikan dengan nilai yang ingin dipertahankan.</li>
+<li><strong>Menambah kognisi yang konsonan:</strong> mencari alasan pembenar atau membandingkan diri dengan orang lain.</li>
+<li><strong>Menurunkan kepentingan kognisi:</strong> isu dianggap kurang mendesak atau bukan prioritas.</li>
+</ol>
+<h3>Langkah strategi persuasif</h3>
+<div class="step-grid">
+<div class="step-card"><span class="step-card-num">1</span><strong>Petakan kognisi dan nilai audiens</strong><p>Kenali keyakinan, kebiasaan, dan figur penting bagi mereka.</p></div>
+<div class="step-card"><span class="step-card-num">2</span><strong>Hadirkan inkonsistensi secara proporsional</strong><p>Jangan menghakimi agar tidak memicu sikap defensif.</p></div>
+<div class="step-card"><span class="step-card-num">3</span><strong>Selaraskan sumber pesan</strong><p>Pilih komunikator yang kredibel dan dekat dengan nilai audiens.</p></div>
+<div class="step-card"><span class="step-card-num">4</span><strong>Tawarkan alternatif yang realistis</strong><p>Beri arah sikap dan tindakan yang jelas dan dapat diterapkan.</p></div>
+<div class="step-card"><span class="step-card-num">5</span><strong>Perkuat lewat komitmen dan lingkungan sosial</strong><p>Komunikasi berkesinambungan menjaga keselarasan baru.</p></div>
+</div>
+<!-- Koreksi salah ketik sumber: "ditinjauulang" menjadi "ditinjau ulang", "audien" menjadi "audiens", "del at" menjadi "dekat". -->
+
+<h2 id="kp-teori-p004">Konsep Dasar Social Judgment Theory (SJT)</h2>
+<div class="academic-box">
+<p><strong>Penggagas &amp; tahun:</strong> Pertama kali dicetuskan oleh Muzafer Sherif pada tahun 1961.</p>
+<p>Komunikan bukan penerima pasif, melainkan evaluator aktif yang membandingkan pesan baru dengan titik jangkar (anchor) sikap awalnya.</p>
+</div>
+<!-- Urutan dua paragraf mengikuti tampilan visual (penggagas di atas). -->
+<h3>Tiga garis lintang penilaian (latitudes of judgment)</h3>
+<div class="concept-list">
+<div class="concept-item"><p><span class="concept-index">1</span><strong>Garis Lintang Penerimaan (Latitude of Acceptance)</strong></p><p>Masuk akal, dapat ditoleransi, dan diterima karena dekat dengan anchor individu.</p></div>
+<div class="concept-item"><p><span class="concept-index">2</span><strong>Garis Lintang Penolakan (Latitude of Rejection)</strong></p><p>Bertentangan tajam dengan nilai/keyakinan inti → langsung ditolak.</p></div>
+<div class="concept-item"><p><span class="concept-index">3</span><strong>Latitude of Noncommitment</strong></p><p>Netral (kurang info, ragu, atau belum berdampak langsung).</p></div>
+</div>
+
+<h2 id="kp-teori-p005">Ego-Involvement dan Asimilasi–Kontras</h2>
+<div class="concept-list">
+<div class="concept-item"><p><span class="concept-index">1</span><strong>Ego-Involvement</strong></p><p>Keterkaitan isu dengan identitas diri, nilai moral, atau kepentingan pribadi.</p></div>
+<div class="concept-item"><p><span class="concept-index">2</span><strong>Assimilation Effect</strong></p><p>Pesan terasa lebih dekat/sejalan dengan pandangan sendiri (umumnya di wilayah penerimaan).</p></div>
+<div class="concept-item"><p><span class="concept-index">3</span><strong>Contrast Effect</strong></p><p>Pesan terasa jauh lebih bertentangan (di wilayah penolakan + ego-involvement tinggi) → sulit diterima.</p></div>
+</div>
+<!-- Urutan 1-2-3 mengikuti nomor dan kolom pada sumber; lapisan teks PDF mendahulukan butir 2. -->
+
+<h2 id="kp-teori-p006">Penerapan Social Judgment Theory</h2>
+<ol>
+<li>Menargetkan Wilayah Non-Komitmen (Latitude of Non-Commitment)</li>
+<li>Persuasi Berulang Secara Konsisten (Repeated Persuasion)</li>
+<li>Menghindari Efek Bumerang (Boomerang Effect)</li>
+<li>Peran Kredibilitas Sumber</li>
+<li>Mengatasi Penolakan Otomatis (Automatic Rejection) dengan Pesan yang Konsisten</li>
+<li>Strategi Pesan Paradoks pada Audiens dengan Keterlibatan Ego Tinggi (Paradoxical Thinking)</li>
+</ol>
+<!-- Sumber hanya memuat enam judul strategi tanpa uraian; tidak ditambahkan penjelasan. -->
+
+<h2 id="kp-teori-p007">Konsep dan Penerapan Teori Fungsional dalam Komunikasi Persuasif</h2>
+<p>Sikap melayani fungsi psikologis individu &amp; memfasilitasi perilaku sosial. Kemudian, sikap sama bisa muncul dari alasan/kebutuhan berbeda; membantu mengelola &amp; menghadapi kehidupan.</p>
+<h3>Empat fungsi utama sikap (Daniel Katz)</h3>
+<ul>
+<li>Instrumental/utilitarian</li>
+<li>Penyesuaian sosial (social adjustment)</li>
+<li>Ekspresi nilai (value expressive)</li>
+<li>Pertahanan ego (ego defensive)</li>
+</ul>
+<!-- Koreksi salah ketik sumber: "adjusment" menjadi "adjustment". Urutan butir dibaca kolom kiri lalu kanan. -->
+
+<h2 id="kp-teori-p008">Dua Alasan/Fungsi Tambahan (Ezi Hendri)</h2>
+<ul>
+<li><strong>Pengetahuan/Knowledge:</strong> Respons indra &amp; persepsi untuk menciptakan keteraturan, stabilitas, dan memahami hal ambigu.</li>
+<li><strong>Social Identity:</strong> Mengomunikasikan identitas, status, &amp; harapan diri lewat pilihan atau kepemilikan.</li>
+</ul>
+<!-- Bagian kp-teori-p009 disembunyikan (penutup): "Terima kasih. Apakah tidak ada pertanyaan?" -->
 `
     },
     // Sumber: materi dosen hlm. 12-13, 24; presentasi mahasiswa hlm. 1-10

@@ -26,7 +26,7 @@ window.PortalData.courseCatalog = [
         semester: 'Gasal 2026/2027',
         category: 'Mata Kuliah Wajib',
         status: 'active',
-        summary: 'Mengkaji transformasi komunikasi dari era cetak hingga digital, perdebatan Determinisme Teknologi vs. SCOT, Difusi Inovasi (studi kasus QRIS Desa Kanekes Baduy), Network Society Manuel Castells, hingga Cybercrime, Teori Manajemen Privasi (CPM), dan KBGO.'
+        summary: 'Mengkaji transformasi komunikasi dari era cetak hingga digital, perdebatan Determinisme Teknologi vs. SCOT, Difusi Inovasi (studi kasus QRIS Desa Kanekes Baduy), Network Society Manuel Castells, hingga Cybercrime, Teori Manajemen Privasi (CPM), dan KBGO, serta kecerdasan buatan, etika dan regulasi teknologi komunikasi, literasi digital, dan perubahan industri televisi dan radio.'
     },
     {
         slug: 'komunikasi-persuasif',
@@ -48,6 +48,6 @@ window.PortalData.courseCatalog = [
         semester: 'Gasal 2026/2027',
         category: 'Mata Kuliah Wajib',
         status: 'active',
-        summary: 'Mempelajari fungsi dan prinsip manajemen media (POAC, SWOT, pengambilan keputusan), idealisme dan realitas industri, dinamika industri media (konvergensi, industrialisasi, konglomerasi), nilai ekonomi dan komodifikasi informasi, new media, tata kelola dan regulasi penyiaran, serta manajemen televisi dan radio.'
+        summary: 'Mempelajari fungsi dan prinsip manajemen media (POAC, SWOT, pengambilan keputusan), idealisme dan realitas industri, dinamika industri media (konvergensi, industrialisasi, konglomerasi), nilai ekonomi dan komodifikasi informasi, new media, tata kelola dan regulasi penyiaran, manajemen televisi dan radio, serta mediamorphosis, layanan OTT, dan riset dan pengembangan (R&D) dalam industri media.'
     }
 ];
