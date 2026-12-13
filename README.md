@@ -46,7 +46,7 @@ materi-kuliah/
 │           └── renderer.js          # Komponen perender UI (Katalog, Ruang Baca, Kuis, UTS/UAS)
 ├── data/
 │   ├── courses-registry.js          # Katalog & metadata seluruh mata kuliah
-│   ├── quiz-config.js               # URL Google Apps Script & daftar kelas untuk kuis
+│   ├── quiz-config.js               # URL Google Apps Script & daftar kelas per mata kuliah (kuis & UAS)
 │   └── courses/
 │       ├── perkembangan-teknologi-komunikasi/
 │       │   ├── meetings.js          # Materi bacaan per pertemuan (Pertemuan 1 - 5)
@@ -129,6 +129,8 @@ Mahasiswa mengisi nama, NIM, kelas, dan semua soal; skor dan jawaban dikirim ke 
 
 ### 3. Mengisi Soal / Panduan UTS & UAS
 Buka berkas `data/courses/<nama-matkul>/exams.js`, ubah `available: true` pada objek `uts` atau `uas`, lalu isi properti `deadline`, `submissionChannel`, dan `content`.
+
+UAS ketiga mata kuliah saat ini berupa **ujian daring berwaktu** (`mode: 'online'`): soal, kunci, dan tracking code disimpan di berkas privat `docs/google-apps-script/UasData.gs` (diabaikan Git), bukan di `exams.js`. Lihat [docs/QUIZ-GOOGLE-SHEETS.md](docs/QUIZ-GOOGLE-SHEETS.md#uas-daring-ditambahkan-2026-12-13).
 
 ### 4. Menambah Mata Kuliah Baru di Masa Depan
 1. Buat folder baru di `data/courses/<slug-mata-kuliah>/` berisi `meetings.js`, `quizzes.js`, dan `exams.js`.

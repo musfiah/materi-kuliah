@@ -10,6 +10,12 @@ window.PortalApp = (function () {
         activeMeeting: 1, activeQuiz: 1, activeExam: 'uts', sidebarOpen: !mobileQuery.matches
     };
 
+    // Online UAS sessions, keyed by course slug and mirrored to localStorage so the timer survives reloads.
+    const examStoragePrefix = 'musfiah-uas:';
+    const examSessions = {};
+    const examNotices = {};
+    let examTicker = null;
+
     function escapeHtml(value) {
         return String(value).replace(/[&<>"']/g, char => ({
             '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
@@ -102,7 +108,8 @@ window.PortalApp = (function () {
                 ? window.PortalRenderer.renderMeetingReader(meta, meetings, state.activeMeeting)
                 : state.activeTab === 'kuis'
                     ? window.PortalRenderer.renderQuizView(meta, meetings, detail.quizzes, state.activeQuiz, data.quizConfig)
-                    : window.PortalRenderer.renderExamView(meta, detail.exams, state.activeExam);
+                    : window.PortalRenderer.renderExamView(meta, detail.exams, state.activeExam, data.quizConfig,
+                        { session: examSessions[state.activeCourseSlug], notice: examNotices[state.activeCourseSlug] });
             container.innerHTML = `
                 <section class="course-overview" aria-label="Informasi mata kuliah">
                     <nav class="breadcrumbs" aria-label="Lokasi halaman"><a href="./" onclick="event.preventDefault(); PortalApp.navigateHome()">Mata kuliah</a><span aria-hidden="true">›</span><span>${escapeHtml(meta.code)}</span></nav>
@@ -117,6 +124,7 @@ window.PortalApp = (function () {
             renderSidebar();
         }
         updateSidebar();
+        refreshEssayValidity();
         if (syncUrl) updateUrl();
     }
 
@@ -217,6 +225,242 @@ window.PortalApp = (function () {
         submitButton.textContent = 'Kirim jawaban';
     }
 
+    function saveExamSession(slug) {
+        try {
+            if (examSessions[slug]) localStorage.setItem(examStoragePrefix + slug, JSON.stringify(examSessions[slug]));
+            else localStorage.removeItem(examStoragePrefix + slug);
+        } catch { /* Private browsing: the session still runs in memory. */ }
+    }
+
+    function loadExamSessions() {
+        catalog.forEach(course => {
+            try {
+                const saved = JSON.parse(localStorage.getItem(examStoragePrefix + course.slug));
+                if (saved && Array.isArray(saved.questions)) examSessions[course.slug] = Object.assign(saved, { sending: false });
+            } catch { /* Ignore unreadable storage. */ }
+        });
+        if (Object.keys(examSessions).length) startExamTicker();
+    }
+
+    function showingExam(slug) {
+        return state.view === 'course' && state.activeTab === 'ujian' && state.activeExam === 'uas' && state.activeCourseSlug === slug;
+    }
+
+    function showExamStatus(slug, kind, message) {
+        examNotices[slug] = { kind, message };
+        if (!showingExam(slug)) return;
+        const result = document.getElementById('portal-exam-result');
+        if (!result) return;
+        result.className = `quiz-result quiz-status is-${kind}`;
+        result.textContent = message;
+        result.hidden = false;
+        result.scrollIntoView({ behavior: 'instant', block: 'center' });
+    }
+
+    const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
+    // Random spread keeps a whole class from retrying (or auto-submitting) in the same second.
+    const jitter = (minMs, maxMs) => minMs + Math.random() * (maxMs - minMs);
+    // Statuses that mean "nothing was decided": Apps Script was busy, overloaded, or unreachable.
+    const retryable = status => ['busy', 'error', 'network'].includes(status);
+
+    async function requestJson(url, options) {
+        try {
+            return await (await fetch(url, options)).json();
+        } catch {
+            // An overloaded Apps Script answers with an HTML error page, which also lands here.
+            return { status: 'network' };
+        }
+    }
+
+    function essayLimits(session, count) {
+        return count >= session.essayMinWords && count <= session.essayMaxWords;
+    }
+
+    // Native validation blocks a manual submission until each essay is within the word range.
+    function refreshEssayValidity() {
+        const session = examSessions[state.activeCourseSlug];
+        const form = document.getElementById('portal-exam-form');
+        if (!session || !form) return;
+        session.essays.forEach((essay, index) => {
+            const count = window.PortalRenderer.countWords(session.essayAnswers[index]);
+            const field = form.querySelector(`[name="essay_${index}"]`);
+            const counter = document.getElementById(`essay-count-${index}`);
+            const valid = essayLimits(session, count);
+            field.setCustomValidity(valid ? '' : `Jawaban esai harus ${session.essayMinWords}–${session.essayMaxWords} kata (sekarang ${count} kata).`);
+            counter.textContent = window.PortalRenderer.wordCountLabel(count, session.essayMinWords, session.essayMaxWords);
+            counter.classList.toggle('is-valid', valid);
+            counter.classList.toggle('is-invalid', !valid && count > 0);
+        });
+    }
+
+    async function startExam(event) {
+        event.preventDefault();
+        const slug = state.activeCourseSlug;
+        const form = document.getElementById('portal-exam-start');
+        if (!form.reportValidity()) return;
+        const endpoint = (data.quizConfig || {}).endpoint;
+        if (!endpoint) {
+            showExamStatus(slug, 'error', 'Ujian belum diaktifkan oleh pengelola portal.');
+            return;
+        }
+        const values = new FormData(form);
+        const identity = {
+            nama: String(values.get('nama')).trim(),
+            nim: String(values.get('nim')).trim(),
+            kelas: String(values.get('kelas')).trim(),
+            code: String(values.get('code')).trim()
+        };
+        const button = form.querySelector('button[type="submit"]');
+        button.disabled = true;
+        button.textContent = 'Memeriksa…';
+        const params = new URLSearchParams({ action: 'uas-start', course: slug, nim: identity.nim, code: identity.code });
+        let reply = await requestJson(`${endpoint}?${params}`);
+        for (let attempt = 1; retryable(reply.status) && attempt <= 6; attempt++) {
+            showExamStatus(slug, 'error', `Server sedang ramai. Mencoba lagi otomatis (percobaan ${attempt} dari 6)…`);
+            await wait(jitter(2000, 4000 * attempt));
+            reply = await requestJson(`${endpoint}?${params}`);
+        }
+        {
+            if (reply.status === 'ok') {
+                delete examNotices[slug];
+                examSessions[slug] = Object.assign(identity, {
+                    endAt: Date.now() + reply.remainingSeconds * 1000,
+                    startedAt: Date.now(),
+                    essayMinWords: reply.essayMinWords,
+                    essayMaxWords: reply.essayMaxWords,
+                    questions: reply.questions,
+                    essays: reply.essays,
+                    answers: reply.questions.map(() => ''),
+                    essayAnswers: reply.essays.map(() => ''),
+                    expired: false,
+                    attempts: 0
+                });
+                saveExamSession(slug);
+                startExamTicker();
+                renderMain(false);
+                window.scrollTo({ top: 0, behavior: 'instant' });
+                return;
+            }
+            showExamStatus(slug, 'error', {
+                denied: 'Tracking code tidak valid. Periksa kembali kode dari dosen.',
+                duplicate: 'NIM ini sudah mengirim jawaban UAS mata kuliah ini. Setiap NIM hanya dapat mengerjakan satu kali.',
+                invalid: 'Periksa kembali identitas Anda lalu coba lagi.'
+            }[reply.status] || 'Server sedang ramai atau koneksi terganggu. Tekan Mulai ujian lagi beberapa saat lagi.');
+        }
+        button.disabled = false;
+        button.textContent = 'Mulai ujian';
+    }
+
+    function updateExamAnswer(event) {
+        const session = examSessions[state.activeCourseSlug];
+        const field = event.target;
+        if (!session || session.expired || !field.name) return;
+        const questionMatch = /^q_(\d+)$/.exec(field.name);
+        const essayMatch = /^essay_(\d+)$/.exec(field.name);
+        if (questionMatch && field.checked) session.answers[Number(questionMatch[1])] = field.value;
+        else if (essayMatch) {
+            session.essayAnswers[Number(essayMatch[1])] = field.value;
+            refreshEssayValidity();
+        } else return;
+        saveExamSession(state.activeCourseSlug);
+    }
+
+    function submitExam(event) {
+        event.preventDefault();
+        const slug = state.activeCourseSlug;
+        const form = document.getElementById('portal-exam-form');
+        if (!examSessions[slug] || !form || !form.reportValidity()) return;
+        sendExam(slug, false);
+    }
+
+    async function sendExam(slug, autoSubmitted) {
+        const session = examSessions[slug];
+        if (!session || session.sending) return;
+        session.sending = true;
+        session.attempts += 1;
+        if (showingExam(slug)) renderMain(false);
+        const payload = {
+            type: 'uas',
+            courseSlug: slug,
+            code: session.code,
+            nama: session.nama,
+            nim: session.nim,
+            kelas: session.kelas,
+            answers: session.answers,
+            essays: session.essayAnswers,
+            autoSubmitted,
+            elapsedSeconds: Math.round((Date.now() - session.startedAt) / 1000)
+        };
+        // text/plain keeps this a simple CORS request that Google Apps Script accepts without a preflight.
+        const post = () => requestJson(data.quizConfig.endpoint, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload) });
+        let reply = await post();
+        // A manual submission retries a few times on its own; a timeout submission retries from the ticker.
+        for (let attempt = 1; !autoSubmitted && retryable(reply.status) && attempt <= 5; attempt++) {
+            showExamStatus(slug, 'error', `Server sedang ramai. Jawaban dikirim ulang otomatis (percobaan ${attempt} dari 5)… Jangan tutup halaman.`);
+            await wait(jitter(3000, 3000 + 2000 * attempt));
+            session.attempts += 1;
+            reply = await post();
+        }
+        session.sending = false;
+
+        // A duplicate after an earlier attempt means that attempt was stored but its reply was lost.
+        if (reply.status === 'ok' || (reply.status === 'duplicate' && session.attempts > 1)) {
+            delete examSessions[slug];
+            saveExamSession(slug);
+            examNotices[slug] = { kind: 'success', message: `Berhasil dikirim. Terima kasih, ${session.nama}; jawaban UAS Anda sudah tercatat.` };
+            if (showingExam(slug)) renderMain(false);
+            return;
+        }
+        if (reply.status === 'duplicate' || reply.status === 'denied') {
+            delete examSessions[slug];
+            saveExamSession(slug);
+            examNotices[slug] = { kind: 'error', message: reply.status === 'duplicate'
+                ? 'NIM ini sudah pernah mengirim jawaban UAS mata kuliah ini.'
+                : 'Tracking code tidak valid. Jawaban tidak dapat dikirim.' };
+            if (showingExam(slug)) renderMain(false);
+            return;
+        }
+        if (session.expired) session.retryAt = Date.now() + jitter(10000, 40000);
+        saveExamSession(slug);
+        if (showingExam(slug)) renderMain(false);
+        showExamStatus(slug, 'error', session.expired
+            ? 'Waktu habis. Server sedang ramai atau koneksi terganggu; jawaban Anda akan dikirim ulang otomatis. Jangan tutup halaman.'
+            : reply.status === 'invalid'
+                ? 'Jawaban belum terkirim. Pastikan semua soal terjawab dan setiap esai berisi jumlah kata yang diminta.'
+                : 'Jawaban belum terkirim karena server ramai atau koneksi terganggu. Jawaban Anda tersimpan di perangkat ini; tekan Kirim lagi beberapa saat lagi.');
+    }
+
+    function tickExams() {
+        Object.keys(examSessions).forEach(slug => {
+            const session = examSessions[slug];
+            const remaining = (session.endAt - Date.now()) / 1000;
+            if (showingExam(slug)) {
+                const clock = document.getElementById('portal-exam-clock');
+                if (clock) clock.textContent = window.PortalRenderer.formatRemaining(remaining);
+                document.getElementById('portal-exam-timer')?.classList.toggle('is-urgent', remaining <= 300);
+            }
+            if (remaining > 0 || session.sending || (session.retryAt && Date.now() < session.retryAt)) return;
+            if (!session.expired) {
+                // Everyone who started together expires together; spread their submissions over 30 seconds.
+                session.expired = true;
+                session.retryAt = Date.now() + jitter(0, 30000);
+                saveExamSession(slug);
+                if (showingExam(slug)) renderMain(false);
+                showExamStatus(slug, 'success', 'Waktu habis. Jawaban Anda sedang dikirim otomatis; jangan tutup halaman.');
+                return;
+            }
+            sendExam(slug, true);
+        });
+        if (!Object.keys(examSessions).length) {
+            clearInterval(examTicker);
+            examTicker = null;
+        }
+    }
+
+    function startExamTicker() {
+        if (!examTicker) examTicker = setInterval(tickExams, 1000);
+    }
+
     function toggleSidebar() {
         state.sidebarOpen = !state.sidebarOpen;
         updateSidebar();
@@ -226,6 +470,7 @@ window.PortalApp = (function () {
 
     function init() {
         parseUrlState();
+        loadExamSessions();
         renderMain(false);
         window.addEventListener('popstate', () => { parseUrlState(); renderMain(false); });
         window.addEventListener('hashchange', () => { parseUrlState(); renderMain(false); });
@@ -242,6 +487,6 @@ window.PortalApp = (function () {
     }
 
     return { init, navigateHome, openCourse, switchTab, selectMeeting, selectQuiz, selectExam,
-        scrollToSection, submitQuiz, toggleSidebar };
+        scrollToSection, submitQuiz, startExam, updateExamAnswer, submitExam, toggleSidebar };
 })();
 document.addEventListener('DOMContentLoaded', window.PortalApp.init);

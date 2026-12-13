@@ -1,5 +1,7 @@
 # Audit konversi — Komunikasi Persuasif / Kuis review menjelang UAS
 
+> **Pembaruan 2026-12-13:** tab UAS tidak lagi memuat daftar soal review ini; tab UAS kini berisi UAS daring (lihat [uas.md](uas.md)). Soal review tetap di tab Kuis.
+
 ## 1. Identitas dan cakupan
 
 - Sumber: `komunikasi-persuasif/pdf/soal quiz review menjelang uas.pdf`, 3 halaman, SHA-256 `0c4ab33f915b0c408015ef29ad1a70651807484fe2f97ac8ae9dcc17f5f66e0d`.

@@ -37,7 +37,7 @@ Aset publik: **34 berkas** (sekitar 2,6 MB) di `assets/media/manajemen-media-pen
 
 - Nama dan NIM mahasiswa **tidak dipublikasikan**; foto orang ditampilkan tanpa nama atas permintaan pemilik (“fokus ke materinya saja”). Halaman terdampak: mahasiswa 1, mahasiswa 21, mahasiswa 57, mahasiswa 72, mahasiswa 74, mahasiswa 75, mahasiswa 90, mahasiswa 111. Penghilangan dicatat sebagai komentar kode dan di audit per halaman; tidak ada catatan yang ditampilkan di web.
 - Metadata katalog disamakan dengan mata kuliah lain (KPI-MMP, 3 SKS, Gasal 2026/2027) atas instruksi pemilik; tidak tercantum di PDF.
-- Kuis ditampilkan di tab Kuis dan tab UAS (daftar soal tanpa kunci); jawaban dikirim ke Google Spreadsheet tanpa menampilkan skor.
+- Kuis ditampilkan di tab Kuis; jawaban dikirim ke Google Spreadsheet tanpa menampilkan skor. Sejak 2026-12-13 tab UAS berisi UAS daring dari `UAS Manajemen Media Penyiaran.pdf` (bukan lagi daftar soal kuis); audit di [uas.md](uas.md).
 
 ## Hal yang perlu dikonfirmasi
 

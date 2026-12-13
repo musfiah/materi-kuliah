@@ -25,7 +25,8 @@ Berlaku untuk seluruh repositori. Baca dokumen ini sebelum mengubah kode, desain
 - `assets/css/main.css`: sumber utama token dan komponen desain.
 - `assets/js/components/renderer.js`: template tampilan bersama.
 - `assets/js/app.js`: navigasi/state, sidebar, penilaian dan pengiriman kuis.
-- `data/quiz-config.js`: URL Web App Google Apps Script (`endpoint`) dan daftar kelas (`classes`); diisi pemilik.
+- `data/quiz-config.js`: URL Web App Google Apps Script (`endpoint`) dan daftar kelas per mata kuliah (`classes`, kunci = slug); diisi pemilik.
+- UAS daring (`exams.js` → `uas.mode: 'online'`, sejak 2026-12-13): soal, kunci, dan tracking code hanya ada di `docs/google-apps-script/UasData.gs` (privat, diabaikan Git; dipasang bersama `Code.gs` di Apps Script); nilai PG dihitung di Apps Script, esai tidak dinilai. Jangan memindahkan soal/kunci UAS ke file data publik. Tracking code sengaja diberi label “tracking code” (bukan “kode akses”) atas permintaan pemilik dan tidak dicatat di spreadsheet.
 - `data/courses-registry.js`: metadata dan daftar mata kuliah.
 - `data/courses/<slug>/meetings.js`, `quizzes.js`, `exams.js`: data akademik per mata kuliah.
 - Gunakan pola JavaScript yang sudah ada (`window.PortalData`, `window.PortalRenderer`, `window.PortalApp`). Hindari duplikasi engine atau monolit HTML baru per mata kuliah.

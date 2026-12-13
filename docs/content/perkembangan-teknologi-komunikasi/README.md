@@ -47,3 +47,7 @@ Dijalankan 2026-11-30 (server lokal + Chrome headless):
 | Konsol | Bersih |
 
 Belum dijalankan: pembaca layar, tinjauan manusia atas seluruh halaman, cetak PDF Pertemuan 6.
+
+## UAS daring (2026-12-13)
+
+Tab UAS berisi UAS daring dari `UAS PERTEKOM.pdf` (7 halaman). Audit per halaman: [uas.md](uas.md).

@@ -26,6 +26,7 @@ Total: **127 halaman**, semuanya dipetakan.
 | 7 Strategi | — | 67–74 | [pertemuan-07.md](pertemuan-07.md) |
 | 8 Teknik | — | 75–87 (Kelompok 7) | [pertemuan-08.md](pertemuan-08.md) |
 | Kuis review UAS | review 1–3 | | [kuis-review-uas.md](kuis-review-uas.md) |
+| UAS daring (2026-12-13) | `SOAL UAS KOMUNIKASI PERSUASIF.pdf` 1–6 | | [uas.md](uas.md) |
 
 Transkripsi lapisan teks per halaman: [teks-dosen.md](teks-dosen.md), [teks-mahasiswa-a.md](teks-mahasiswa-a.md), [teks-mahasiswa-b.md](teks-mahasiswa-b.md). Audit pertemuan menambahkan pemeriksaan visual setiap halaman, inventaris aset, dan koreksi teks berdasarkan visual.
 

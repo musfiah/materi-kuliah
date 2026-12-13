@@ -30,12 +30,12 @@
 [hidden] { display: none !important; }
 html { font-family: var(--font-sans); color: var(--ink-primary); background: #fff; }
 body { margin: 0; font-size: 16px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
-button, input, select { font: inherit; }
+button, input, select, textarea { font: inherit; }
 button { cursor: pointer; }
 button, a { -webkit-tap-highlight-color: transparent; }
 button { color: inherit; }
 a { color: var(--accent-primary); text-underline-offset: 3px; }
-button:focus-visible, a:focus-visible, input:focus-visible, summary:focus-visible { outline: 3px solid #0056d2; outline-offset: 3px; }
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, summary:focus-visible { outline: 3px solid #0056d2; outline-offset: 3px; }
 main:focus { outline: none; }
 h1, h2, h3, h4, p { margin-top: 0; }
 h1, h2, h3, h4 { line-height: 1.25; }
@@ -232,6 +232,20 @@ button, a, h1, h2, h3, p, strong, code { overflow-wrap: anywhere; }
 .exam-meta dt { color: var(--ink-muted); margin-bottom: 5px; }
 .exam-meta dd { font-weight: 700; margin: 0; }
 .exam-status { margin-bottom: 16px; }
+.exam-timer { position: sticky; top: var(--header-height); z-index: 5; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px 20px; padding: 12px 18px; margin: 0 0 12px; background: var(--accent-soft); border: 1px solid var(--accent-border); border-radius: 6px; font-size: 14px; color: var(--ink-secondary); }
+.exam-timer strong { color: var(--secondary-accent); font-variant-numeric: tabular-nums; }
+#portal-exam-clock { font-size: 22px; font-weight: 900; color: var(--accent-primary); margin-left: 6px; }
+.exam-timer.is-urgent { background: var(--status-danger-bg); border-color: var(--status-danger-border); }
+.exam-timer.is-urgent #portal-exam-clock { color: var(--status-danger); }
+.exam-sheet { border: 0; padding: 0; margin: 0; min-width: 0; }
+.exam-sheet:disabled { opacity: .7; }
+.exam-section-title { font-size: 21px; margin: 32px 0 0; }
+.essay-prompt { margin: 12px 0 14px; font-size: 16px; line-height: 1.75; color: var(--ink-secondary); }
+.essay-answer { display: block; width: 100%; min-height: 260px; resize: vertical; padding: 12px 14px; font-size: 16px; line-height: 1.7; color: var(--ink-primary); background: white; border: 1px solid var(--border-strong); border-radius: 4px; }
+.word-count { margin: 8px 0 0; font-size: 14px; color: var(--ink-muted); }
+.word-count.is-valid { color: #1d5a2e; }
+.word-count.is-invalid { color: var(--status-danger); }
+.visually-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 .sidebar-backdrop { position: fixed; inset: var(--header-height) 0 0; background: #10234366; border: 0; z-index: 35; }
 @media (min-width: 1440px) {
     .reader-layout { grid-template-columns: minmax(0, 1fr) 200px; }
@@ -287,6 +301,8 @@ button, a, h1, h2, h3, p, strong, code { overflow-wrap: anywhere; }
     .pagination-link { padding: 12px 0; }
     .practice-callout { padding: 20px; }
     .exam-meta { grid-template-columns: 1fr; padding: 16px; }
+    .exam-timer { padding: 8px 12px; font-size: 13px; }
+    #portal-exam-clock { font-size: 18px; }
     .answer-option { padding: 12px; }
     .site-footer { flex-direction: column; align-items: flex-start; padding: 28px 22px; }
     .site-footer p { font-size: 13px; }
@@ -295,7 +311,7 @@ button, a, h1, h2, h3, p, strong, code { overflow-wrap: anywhere; }
 @media print {
     .institution-bar, .site-header, .course-sidebar, .sidebar-backdrop, .site-footer,
     .course-overview, .course-tabs, .module-strip, .lesson-toc, .mobile-toc,
-    .lesson-actions, .lesson-footer, .exam-switch, .skip-link { display: none !important; }
+    .lesson-actions, .lesson-footer, .exam-switch, .exam-timer, .skip-link { display: none !important; }
     .portal-workspace, .reader-layout { display: block; }
     .course-content, .lesson-paper, .exam-paper, .quiz-paper { padding: 0; background: white; border: 0; }
     .academic-prose { max-width: none; color: black; font-size: 11pt; }

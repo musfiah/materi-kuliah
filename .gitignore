@@ -2,3 +2,6 @@
 **/pdf/
 **/extracted/
 .DS_Store
+
+# Data UAS privat (soal, kunci, tracking code) untuk Apps Script; docs/ ikut terbit di GitHub Pages
+docs/google-apps-script/UasData.gs

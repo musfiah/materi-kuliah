@@ -55,7 +55,7 @@ window.PortalRenderer = (function () {
                             <span class="badge${meetings.length ? '' : ' badge-muted'}">${meetings.length ? `${meetings.length} pertemuan tersedia` : 'Materi belum tersedia'}</span>
                             <button type="button" class="button button-primary" onclick="${openReader}">${meetings.length ? 'Mulai belajar' : 'Lihat mata kuliah'}</button>
                             ${quizNumbers.length ? `<button type="button" class="button button-secondary" onclick="PortalApp.openCourse(${argument(course.slug)}, 'kuis', ${argument(quizNumbers[0])})">Latihan kuis</button>` : ''}
-                            ${availableExams.length ? `<button type="button" class="button button-text" onclick="PortalApp.openCourse(${argument(course.slug)}, 'ujian', ${argument(availableExams[0])})">Panduan ${availableExams[0] === 'uts' ? 'UTS' : 'UAS'}</button>` : ''}
+                            ${availableExams.length ? `<button type="button" class="button button-text" onclick="PortalApp.openCourse(${argument(course.slug)}, 'ujian', ${argument(availableExams[0])})">${detail.exams[availableExams[0]].mode === 'online' ? 'Ujian' : 'Panduan'} ${availableExams[0] === 'uts' ? 'UTS' : 'UAS'}</button>` : ''}
                         </footer>
                     </div>
                 </article>
@@ -181,24 +181,27 @@ window.PortalRenderer = (function () {
         `;
     }
 
-    function renderIdentityFields(courseMeta, quizConfig) {
-        const classes = (quizConfig && Array.isArray(quizConfig.classes)) ? quizConfig.classes : [];
+    function renderIdentityFields(courseMeta, quizConfig, prefix = 'quiz', extraFields = '') {
+        const configured = quizConfig && quizConfig.classes;
+        // Classes are listed per course slug; an older single array still applies to every course.
+        const classes = Array.isArray(configured) ? configured : ((configured || {})[courseMeta.slug] || []);
         // Until the owner fills quizConfig.classes, accept typed class names instead of blocking submissions.
         const classField = classes.length ? `
-            <select id="quiz-class" name="kelas" required>
+            <select id="${prefix}-class" name="kelas" required>
                 <option value="">Pilih kelas</option>
                 ${classes.map((item) => `<option value="${escapeHtml(item)}">${escapeHtml(item)}</option>`).join('')}
             </select>
-        ` : '<input id="quiz-class" name="kelas" type="text" autocomplete="off" required>';
+        ` : `<input id="${prefix}-class" name="kelas" type="text" autocomplete="off" required>`;
 
         return `
             <fieldset class="quiz-identity">
                 <legend>Identitas mahasiswa</legend>
                 <div class="identity-grid">
-                    <label for="quiz-name">Nama lengkap<input id="quiz-name" name="nama" type="text" autocomplete="name" required></label>
-                    <label for="quiz-nim">NIM<input id="quiz-nim" name="nim" type="text" inputmode="numeric" pattern="[0-9]+" title="NIM hanya berisi angka" autocomplete="off" required></label>
-                    <label for="quiz-class">Kelas${classField}</label>
-                    <label for="quiz-course">Mata kuliah<input id="quiz-course" name="mataKuliah" type="text" value="${escapeHtml(courseMeta.title)}" readonly></label>
+                    <label for="${prefix}-name">Nama lengkap<input id="${prefix}-name" name="nama" type="text" autocomplete="name" required></label>
+                    <label for="${prefix}-nim">NIM<input id="${prefix}-nim" name="nim" type="text" inputmode="numeric" pattern="[0-9]+" title="NIM hanya berisi angka" autocomplete="off" required></label>
+                    <label for="${prefix}-class">Kelas${classField}</label>
+                    <label for="${prefix}-course">Mata kuliah<input id="${prefix}-course" name="mataKuliah" type="text" value="${escapeHtml(courseMeta.title)}" readonly></label>
+                    ${extraFields}
                 </div>
             </fieldset>
         `;
@@ -257,7 +260,124 @@ window.PortalRenderer = (function () {
         `;
     }
 
-    function renderExamView(courseMeta, examsObj, activeExamType) {
+    function formatRemaining(seconds) {
+        const safeSeconds = Math.max(0, Math.ceil(seconds));
+        return `${String(Math.floor(safeSeconds / 60)).padStart(2, '0')}:${String(safeSeconds % 60).padStart(2, '0')}`;
+    }
+
+    function countWords(text) {
+        return String(text || '').trim().split(/\s+/).filter(Boolean).length;
+    }
+
+    function wordCountLabel(count, min, max) {
+        return `${count} kata · minimal ${min}, maksimal ${max}`;
+    }
+
+    /*
+     * Online UAS. Questions, keys, and the tracking code live only in the Google Apps Script
+     * (docs/google-apps-script/UasData.gs, kept out of Git); the page receives questions after the code is accepted.
+     * `examState` comes from PortalApp: { session, notice }.
+     */
+    function renderOnlineExam(courseMeta, examData, quizConfig, examState) {
+        const session = examState && examState.session;
+        const notice = examState && examState.notice;
+        const header = `
+            <header class="lesson-header">
+                <p class="lesson-meta">${escapeHtml(examData.type)} · ${escapeHtml(courseMeta.title)}</p>
+                <h1 class="lesson-title">${escapeHtml(examData.title)}</h1>
+                <dl class="exam-meta">
+                    <div><dt>Durasi</dt><dd>${escapeHtml(examData.durationMinutes)} menit</dd></div>
+                    <div><dt>Bentuk soal</dt><dd>${escapeHtml(examData.multipleChoiceCount)} pilihan ganda · ${escapeHtml(examData.essayCount)} esai</dd></div>
+                </dl>
+            </header>
+        `;
+        const status = `<div id="portal-exam-result" class="quiz-result${notice ? ` quiz-status is-${notice.kind}` : ''}" role="status" aria-live="polite"${notice ? '' : ' hidden'}>${notice ? escapeHtml(notice.message) : ''}</div>`;
+
+        if (!session) {
+            const trackingField = `<label for="exam-code">Tracking code<input id="exam-code" name="code" type="text" inputmode="numeric" pattern="[0-9]+" title="Tracking code hanya berisi angka" autocomplete="off" required></label>`;
+            return `
+                <article class="exam-paper">
+                    ${header}
+                    <div class="academic-prose">
+                        <div class="academic-box">
+                            <span class="academic-box-header">Tata tertib ujian</span>
+                            <ol>
+                                <li>Masukkan tracking code yang diberikan dosen. Tracking code mengikat sesi ujian ini dengan nama dan NIM Anda.</li>
+                                <li>Waktu ${escapeHtml(examData.durationMinutes)} menit mulai berjalan saat Anda menekan <strong>Mulai ujian</strong> dan tidak berhenti walaupun halaman dimuat ulang atau ditutup.</li>
+                                <li>Jawab semua soal pilihan ganda. Setiap jawaban esai harus berisi ${escapeHtml(examData.essayMinWords)}–${escapeHtml(examData.essayMaxWords)} kata dan ditulis dengan kata-kata Anda sendiri.</li>
+                                <li>Jika waktu habis, jawaban yang sudah diisi terkirim otomatis.</li>
+                                <li>Setiap NIM hanya dapat mengerjakan dan mengirim UAS ini satu kali.</li>
+                            </ol>
+                        </div>
+                    </div>
+                    <form id="portal-exam-start" onsubmit="PortalApp.startExam(event);">
+                        ${renderIdentityFields(courseMeta, quizConfig, 'exam', trackingField)}
+                        <div class="quiz-actions">
+                            <span></span>
+                            <button type="submit" class="button button-primary">Mulai ujian</button>
+                        </div>
+                    </form>
+                    ${status}
+                </article>
+            `;
+        }
+
+        const locked = session.expired;
+        const remaining = (session.endAt - Date.now()) / 1000;
+        const questionsHtml = session.questions.map((question, index) => `
+            <fieldset class="question">
+                <legend><span class="question-number">Soal ${index + 1}.</span> ${escapeHtml(question.q).replace(/\n/g, '<br>')}</legend>
+                <div class="question-options">
+                    ${question.options.map((option, optionIndex) => {
+                        const letter = String.fromCharCode(65 + optionIndex);
+                        return `
+                        <label class="answer-option">
+                            <input type="radio" name="q_${index}" value="${letter}" required${session.answers[index] === letter ? ' checked' : ''}>
+                            <span><strong>${letter}.</strong> ${escapeHtml(option)}</span>
+                        </label>`;
+                    }).join('')}
+                </div>
+            </fieldset>
+        `).join('');
+        const essaysHtml = session.essays.map((essay, index) => {
+            const count = countWords(session.essayAnswers[index]);
+            return `
+            <fieldset class="question">
+                <legend><span class="question-number">Esai ${index + 1}.</span> ${escapeHtml(essay.title)}</legend>
+                <p class="essay-prompt" id="essay-prompt-${index}">${escapeHtml(essay.prompt)}</p>
+                <label class="visually-hidden" for="essay-${index}">Jawaban esai ${index + 1}</label>
+                <textarea id="essay-${index}" class="essay-answer" name="essay_${index}" rows="12" required
+                    aria-describedby="essay-prompt-${index} essay-count-${index}">${escapeHtml(session.essayAnswers[index])}</textarea>
+                <p class="word-count" id="essay-count-${index}" aria-live="polite">${wordCountLabel(count, session.essayMinWords, session.essayMaxWords)}</p>
+            </fieldset>`;
+        }).join('');
+
+        return `
+            <article class="exam-paper">
+                ${header}
+                <div id="portal-exam-timer" class="exam-timer${remaining <= 300 ? ' is-urgent' : ''}">
+                    <span>Sisa waktu <strong id="portal-exam-clock" role="timer">${formatRemaining(remaining)}</strong></span>
+                    <span>Tracking code <strong class="exam-tracking">${escapeHtml(session.code)}</strong> · ${escapeHtml(session.nama)} · ${escapeHtml(session.nim)} · ${escapeHtml(session.kelas)}</span>
+                </div>
+                <form id="portal-exam-form" onsubmit="PortalApp.submitExam(event);" oninput="PortalApp.updateExamAnswer(event);" onchange="PortalApp.updateExamAnswer(event);">
+                    <fieldset class="exam-sheet"${locked ? ' disabled' : ''}>
+                        <legend class="visually-hidden">Lembar jawaban</legend>
+                        <h2 class="exam-section-title">Pilihan ganda</h2>
+                        ${questionsHtml}
+                        <h2 class="exam-section-title">Esai</h2>
+                        ${essaysHtml}
+                    </fieldset>
+                    <div class="quiz-actions">
+                        <span></span>
+                        <button type="submit" class="button button-primary"${locked || session.sending ? ' disabled' : ''}>${session.sending ? 'Mengirim…' : 'Kirim jawaban UAS'}</button>
+                    </div>
+                </form>
+                ${status}
+            </article>
+        `;
+    }
+
+    function renderExamView(courseMeta, examsObj, activeExamType, quizConfig, examState) {
         const examType = activeExamType === 'uas' ? 'uas' : 'uts';
         const examData = examsObj && examsObj[examType];
         const isAvailable = Boolean(examData && examData.available);
@@ -270,7 +390,7 @@ window.PortalRenderer = (function () {
                         aria-pressed="${examType === type}" onclick="PortalApp.selectExam('${type}')">${examLabels[type]}</button>
                 `).join('')}
             </nav>
-            ${isAvailable ? `
+            ${isAvailable && examData.mode === 'online' ? renderOnlineExam(courseMeta, examData, quizConfig, examState) : isAvailable ? `
                 <article class="exam-paper">
                     <header class="lesson-header">
                         <p class="lesson-meta">${escapeHtml(examData.type || examLabels[examType])} · ${escapeHtml(courseMeta.title)}</p>
@@ -299,6 +419,9 @@ window.PortalRenderer = (function () {
         renderCatalogView,
         renderMeetingReader,
         renderQuizView,
-        renderExamView
+        renderExamView,
+        formatRemaining,
+        countWords,
+        wordCountLabel
     };
 })();

@@ -1,8 +1,7 @@
 /**
  * Data Ujian (UTS & UAS) — Komunikasi Persuasif
  *
- * UAS memuat soal review dari "soal quiz review menjelang uas.pdf" (halaman 1–3).
- * Sumber tidak mencantumkan jadwal, durasi, atau cara pengumpulan UAS.
+ * UAS berupa ujian daring berwaktu (lihat komentar pada objek `uas`).
  */
 window.PortalData = window.PortalData || {};
 window.PortalData.courses = window.PortalData.courses || {};
@@ -18,46 +17,20 @@ window.PortalData.courses['komunikasi-persuasif'].exams = {
         submissionChannel: '',
         content: ''
     },
+    // UAS daring. Soal, kunci, dan tracking code dari "SOAL UAS KOMUNIKASI PERSUASIF.pdf" (6 hlm.) sengaja tidak disimpan
+    // di situs publik: semuanya ada di docs/google-apps-script/UasData.gs (privat, diabaikan Git) dan dikirim ke browser setelah
+    // tracking code benar. Audit: docs/content/komunikasi-persuasif/uas.md.
+    // Isi tab UAS sebelumnya (daftar soal latihan) diganti atas permintaan pemilik (2026-12-13);
+    // soal latihan yang sama tetap tersedia di tab Kuis.
     uas: {
         available: true,
+        mode: 'online',
         type: 'Ujian Akhir Semester (UAS)',
-        title: 'Soal Review Menjelang UAS — Komunikasi Persuasif',
-        deadline: '',
-        submissionChannel: '',
-        content: `
-            <p class="editorial-lead" id="uas-pengantar">Berikut soal kuis review untuk persiapan Ujian Akhir Semester. Soal ini merupakan bahan latihan, bukan soal UAS resmi.</p>
-            <div class="academic-box">
-                <span class="academic-box-header">Latihan interaktif</span>
-                <p>Kerjakan soal yang sama di tab Kuis (<strong>Kuis review menjelang UAS</strong>). Isi identitas, jawab semua soal, lalu kirim; jawaban dicatat untuk dosen dan hasilnya tidak ditampilkan.</p>
-                <p><button type="button" class="button button-primary" onclick="PortalApp.switchTab('kuis', 99)">Kerjakan kuis review</button></p>
-            </div>
-
-            <h2 id="uas-soal">Kuis Komunikasi Persuasif</h2>
-            <p><strong>Petunjuk:</strong> Pilih satu jawaban yang paling tepat dari pilihan A, B, C, atau D.</p>
-            <ol>
-                <li>Dalam komunikasi persuasif, pihak yang berperan menyampaikan pesan dengan tujuan memengaruhi sikap, keyakinan, atau perilaku orang lain disebut ....
-                    <ol type="A"><li>Persuadee</li><li>Persuader</li><li>Feedback</li><li>Audience</li></ol></li>
-                <li>Seorang dokter memberikan edukasi kesehatan dengan menyampaikan data medis, pengalaman profesional, dan penjelasan yang dapat dipercaya. Hal tersebut menunjukkan pentingnya unsur ....
-                    <ol type="A"><li>Popularitas media</li><li>Kredibilitas sumber</li><li>Efek situasional</li><li>Komunikasi nonverbal</li></ol></li>
-                <li>Menurut konsep Elaboration Likelihood Model (ELM), seseorang yang memiliki motivasi dan keterlibatan tinggi dalam memproses pesan akan menggunakan ....
-                    <ol type="A"><li>Rute periferal</li><li>Rute emosional</li><li>Rute sentral</li><li>Rute interpersonal</li></ol></li>
-                <li>Seorang influencer mengajak pengikutnya mengurangi penggunaan plastik dengan menampilkan data pencemaran lingkungan sekaligus video dampak sampah terhadap kehidupan masyarakat. Strategi tersebut menggabungkan pendekatan ....
-                    <ol type="A"><li>Rasional dan emosional</li><li>Verbal dan nonverbal</li><li>Internal dan eksternal</li><li>Formal dan informal</li></ol></li>
-                <li>Dalam konsep retorika Aristoteles, penggunaan argumentasi logis dan fakta untuk meyakinkan audiens disebut ....
-                    <ol type="A"><li>Ethos</li><li>Pathos</li><li>Logos</li><li>AIDA</li></ol></li>
-                <li>Seorang mahasiswa memberikan komentar dan kritik terhadap kampanye digital yang dibuat oleh sebuah organisasi. Dalam komunikasi persuasif, respons tersebut termasuk ....
-                    <ol type="A"><li>Persuader</li><li>Feedback</li><li>Media</li><li>Konteks situasional</li></ol></li>
-                <li>Sebuah kampanye keselamatan berkendara ditujukan kepada remaja. Komunikator memilih Instagram Reels dengan video singkat dan visual menarik. Pertimbangan tersebut menunjukkan pentingnya ....
-                    <ol type="A"><li>Menyesuaikan media dengan karakteristik audiens</li><li>Menggunakan media yang paling mahal</li><li>Menghindari komunikasi dua arah</li><li>Mengutamakan popularitas komunikator</li></ol></li>
-                <li>Dalam model AIDA, tahapan ketika seseorang mulai memiliki ketertarikan terhadap produk atau pesan setelah mendapatkan perhatian disebut ....
-                    <ol type="A"><li>Action</li><li>Desire</li><li>Interest</li><li>Attention</li></ol></li>
-                <li>Sebuah pesan kampanye kesehatan tidak mendapatkan respons positif karena masyarakat memiliki prasangka negatif terhadap pihak yang menyampaikan pesan. Kondisi tersebut termasuk hambatan ....
-                    <ol type="A"><li>Psikologis</li><li>Teknologis</li><li>Administratif</li><li>Geografis</li></ol></li>
-                <li>Setelah mengikuti kampanye hemat energi, seseorang tidak hanya memahami pentingnya penghematan listrik, tetapi juga mulai membiasakan diri mematikan lampu ketika tidak digunakan. Perubahan perilaku tersebut termasuk efek ....
-                    <ol type="A"><li>Kognitif</li><li>Afektif</li><li>Konatif</li><li>Persepsi</li></ol></li>
-            </ol>
-
-            <!-- Sumber: “soal quiz review menjelang uas”, halaman 1–3. -->
-        `
+        title: 'Ujian Akhir Semester — Komunikasi Persuasif',
+        durationMinutes: 30,
+        multipleChoiceCount: 20,
+        essayCount: 2,
+        essayMinWords: 300,
+        essayMaxWords: 500
     }
 };

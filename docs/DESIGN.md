@@ -77,7 +77,8 @@ Gunakan nama berikut persis seperti implementasi. Kelas memberi gaya, tetapi tid
 | Akhir materi | `.lesson-footer`, `.practice-callout`, `.lesson-pagination`, `.pagination-link` |
 | Kuis | `.quiz-layout`, `.quiz-paper`, `.question` pada `fieldset`, `.question-number`, `.question-options`, `.answer-option` pada `label`, `.quiz-actions` |
 | Identitas & status kuis | `fieldset.quiz-identity` dengan `.identity-grid`; status kirim `.quiz-result.quiz-status` dengan `.is-success` atau `.is-error` |
-| Ujian | `.exam-switch`, `.exam-paper`, `.exam-meta`, `.exam-status` |
+| Ujian | `.exam-switch`, `.exam-paper`, `.exam-meta`, `.exam-status`; UAS daring: `.exam-timer` (sticky, `.is-urgent` ≤5 menit), `.exam-sheet`, `.exam-section-title`, `.essay-prompt`, `.essay-answer`, `.word-count` (`.is-valid`/`.is-invalid`) |
+| Teks khusus pembaca layar | `.visually-hidden` |
 | Data belum tersedia | `.empty-state`, `.empty-icon`, `.sidebar-empty`; jangan menggantinya dengan isi rekaan |
 
 Renderer membungkus `meeting.content` dan `examData.content` dengan `.academic-prose`. Isi data tidak perlu menduplikasi header, sidebar, kerangka portal, atau pembungkus prosa tersebut. ID heading harus unik dan sesuai dengan tautan daftar isi pada `meeting.sections`.
@@ -117,6 +118,7 @@ Kesetiaan sumber bukan penyalinan piksel PDF, dan konsistensi UI bukan alasan me
 - Pertahankan ID dan pengait peristiwa yang dipakai aplikasi, termasuk `portal-main-view`, `portal-sidebar`, `portal-quiz-form`, dan `portal-quiz-result`, kecuali perubahan fungsi itu memang diminta dan seluruh pemanggil ikut diselaraskan.
 - Alur kuis: satu kuis per mata kuliah → isi nama, NIM, kelas (mata kuliah otomatis, hanya-baca) → jawab **semua** soal (validasi wajib) → kirim. Skor dihitung di browser dengan `Math.round(jumlahBenar / jumlahSoal * 100)` dan dikirim bersama jawaban tiap soal ke Google Spreadsheet. Halaman hanya menampilkan status “Berhasil dikirim”, NIM duplikat, atau gagal; **jangan menampilkan skor, benar/salah, pembahasan, atau kunci**. Jangan mengubah kunci atau rumus dalam tugas desain.
 - Kunci dan skor berada di browser sehingga dapat dilihat atau dimanipulasi oleh pengguna yang paham teknis; jangan mengklaim kuis aman sebagai ujian resmi.
+- Alur UAS daring: identitas + tracking code → soal diambil dari Apps Script → timer 30 menit (tetap berjalan saat dimuat ulang) → kirim manual hanya jika PG lengkap dan esai 300–500 kata; waktu habis → kirim otomatis. ID `portal-exam-start`, `portal-exam-form`, `portal-exam-result`, `portal-exam-timer`, `portal-exam-clock` dipakai `app.js`. Halaman tidak menampilkan nilai atau kunci.
 
 ## Daftar periksa sebelum menyatakan selesai
 

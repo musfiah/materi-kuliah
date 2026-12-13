@@ -102,21 +102,20 @@ window.PortalData.courses['perkembangan-teknologi-komunikasi'].exams = {
             </div>
         `
     },
+    // UAS daring. Soal, kunci, dan tracking code dari "UAS PERTEKOM.pdf" (7 hlm.) sengaja tidak disimpan
+    // di situs publik: semuanya ada di docs/google-apps-script/UasData.gs (privat, diabaikan Git) dan dikirim ke browser setelah
+    // tracking code benar. Audit: docs/content/perkembangan-teknologi-komunikasi/uas.md.
+    // Isi tab UAS sebelumnya (daftar soal latihan) diganti atas permintaan pemilik (2026-12-13);
+    // soal latihan yang sama tetap tersedia di tab Kuis.
     uas: {
-        available: false,
+        available: true,
+        mode: 'online',
         type: 'Ujian Akhir Semester (UAS)',
-        title: 'Informasi Ujian Akhir Semester (UAS)',
-        deadline: 'Menunggu Jadwal Akademik Fakultas',
-        submissionChannel: 'Akan diumumkan oleh Dosen Pengampu',
-        content: `
-            <div class="academic-box">
-                <div class="academic-box-header">
-                    <span>Status Ujian Akhir Semester</span>
-                </div>
-                <p style="margin: 0;">
-                    Soal dan instruksi <strong>Ujian Akhir Semester (UAS)</strong> untuk mata kuliah Perkembangan Teknologi Komunikasi akan dipublikasikan setelah rangkaian materi paruh kedua semester selesai disampaikan.
-                </p>
-            </div>
-        `
+        title: 'Ujian Akhir Semester — Perkembangan Teknologi Komunikasi',
+        durationMinutes: 30,
+        multipleChoiceCount: 20,
+        essayCount: 2,
+        essayMinWords: 300,
+        essayMaxWords: 500
     }
 };
