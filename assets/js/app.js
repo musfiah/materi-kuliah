@@ -236,10 +236,46 @@ window.PortalApp = (function () {
         catalog.forEach(course => {
             try {
                 const saved = JSON.parse(localStorage.getItem(examStoragePrefix + course.slug));
-                if (saved && Array.isArray(saved.questions)) examSessions[course.slug] = Object.assign(saved, { sending: false });
+                if (saved && Array.isArray(saved.questions)) examSessions[course.slug] = Object.assign(saved, { sending: false, syncing: false });
             } catch { /* Ignore unreadable storage. */ }
         });
-        if (Object.keys(examSessions).length) startExamTicker();
+        if (Object.keys(examSessions).length) {
+            Object.keys(examSessions).forEach(syncExamClock);
+            startExamTicker();
+        }
+    }
+
+    /**
+     * The countdown runs on the device clock, which can be wrong or changed mid-exam (a student once saw
+     * 12 minutes jump to 74). The server keeps the real start time, so ask it for the remaining time
+     * whenever the page loads or comes back to the foreground, or when the device clock jumps.
+     */
+    async function syncExamClock(slug) {
+        const session = examSessions[slug];
+        if (!session || session.sending || session.syncing) return;
+        session.syncing = true;
+        const params = new URLSearchParams({ action: 'uas-start', course: slug, nim: session.nim, code: session.code });
+        const reply = await requestJson(`${data.quizConfig.endpoint}?${params}`);
+        session.syncing = false;
+        if (examSessions[slug] !== session || session.sending) return;
+        if (reply.status === 'duplicate') {
+            // An earlier submission was stored even though this device never saw the reply.
+            delete examSessions[slug];
+            saveExamSession(slug);
+            examNotices[slug] = { kind: 'success', message: `Jawaban UAS untuk NIM ${session.nim} sudah tercatat.` };
+            if (showingExam(slug)) renderMain(false);
+            return;
+        }
+        if (reply.status !== 'ok') return;
+        session.endAt = Date.now() + reply.remainingSeconds * 1000;
+        if (session.expired && reply.remainingSeconds > 0) {
+            // The device clock ran ahead; the exam is not over yet.
+            session.expired = false;
+            delete session.retryAt;
+            delete examNotices[slug];
+            if (showingExam(slug)) renderMain(false);
+        }
+        saveExamSession(slug);
     }
 
     function showingExam(slug) {
@@ -430,7 +466,18 @@ window.PortalApp = (function () {
                 : 'Jawaban belum terkirim karena server ramai atau koneksi terganggu. Jawaban Anda tersimpan di perangkat ini; tekan Kirim lagi beberapa saat lagi.');
     }
 
+    let lastTick = null;
+
     function tickExams() {
+        // Compare the device clock with the monotonic clock: a gap means the device clock was changed.
+        const tick = { wall: Date.now(), mono: performance.now() };
+        const clockJump = lastTick ? (tick.wall - lastTick.wall) - (tick.mono - lastTick.mono) : 0;
+        lastTick = tick;
+        if (clockJump < -2000) {
+            // Clock set back: keep the deadline where it was in real time until the server confirms it.
+            Object.values(examSessions).forEach(session => { session.endAt += clockJump; });
+        }
+        if (Math.abs(clockJump) > 2000) Object.keys(examSessions).forEach(syncExamClock);
         Object.keys(examSessions).forEach(slug => {
             const session = examSessions[slug];
             const remaining = (session.endAt - Date.now()) / 1000;
@@ -439,7 +486,7 @@ window.PortalApp = (function () {
                 if (clock) clock.textContent = window.PortalRenderer.formatRemaining(remaining);
                 document.getElementById('portal-exam-timer')?.classList.toggle('is-urgent', remaining <= 300);
             }
-            if (remaining > 0 || session.sending || (session.retryAt && Date.now() < session.retryAt)) return;
+            if (remaining > 0 || session.sending || session.syncing || (session.retryAt && Date.now() < session.retryAt)) return;
             if (!session.expired) {
                 // Everyone who started together expires together; spread their submissions over 30 seconds.
                 session.expired = true;
@@ -458,7 +505,10 @@ window.PortalApp = (function () {
     }
 
     function startExamTicker() {
-        if (!examTicker) examTicker = setInterval(tickExams, 1000);
+        if (!examTicker) {
+            lastTick = null;
+            examTicker = setInterval(tickExams, 1000);
+        }
     }
 
     function toggleSidebar() {
@@ -474,6 +524,10 @@ window.PortalApp = (function () {
         renderMain(false);
         window.addEventListener('popstate', () => { parseUrlState(); renderMain(false); });
         window.addEventListener('hashchange', () => { parseUrlState(); renderMain(false); });
+        // Phones pause or throttle background tabs; re-check the remaining time when the exam is shown again.
+        document.addEventListener('visibilitychange', () => {
+            if (document.visibilityState === 'visible') Object.keys(examSessions).forEach(syncExamClock);
+        });
         mobileQuery.addEventListener('change', () => { state.sidebarOpen = !mobileQuery.matches; updateSidebar(); });
         document.addEventListener('keydown', event => {
             if (event.key === 'Escape' && mobileQuery.matches && state.sidebarOpen) toggleSidebar();

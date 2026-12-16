@@ -20,6 +20,9 @@ const QUIZ_ID_COLUMN = 7;
 const UAS_DURATION_MINUTES = 40;
 const UAS_ESSAY_MIN_WORDS = 200;
 const UAS_ESSAY_MAX_WORDS = 500;
+// Submissions arriving later than this past the deadline are flagged (not rejected). The margin covers
+// the browser's queued retries when a whole class times out at once.
+const UAS_LATE_GRACE_MINUTES = 3;
 const UAS_BASE_HEADERS = ['Waktu', 'Nama', 'NIM', 'Kelas', 'Mata Kuliah', 'Nilai PG', 'Jumlah Benar', 'Jumlah Soal PG',
   'Durasi (menit)', 'Terkirim Otomatis'];
 
@@ -153,7 +156,9 @@ function submitUas(data) {
   const headers = UAS_BASE_HEADERS
     .concat(numbered('PG', exam.questions.length))
     .concat(numbered('Jumlah Kata Esai', exam.essays.length))
-    .concat(exam.essays.map((essay, index) => 'Esai ' + (index + 1) + (essay.title ? ': ' + essay.title : '')));
+    .concat(exam.essays.map((essay, index) => 'Esai ' + (index + 1) + (essay.title ? ': ' + essay.title : '')))
+    .concat(['Lewat Waktu (menit)']);
+  const lateMinutes = startedAt ? minutes - UAS_DURATION_MINUTES : 0;
   const row = [
     new Date(),
     safe(data.nama),
@@ -165,7 +170,8 @@ function submitUas(data) {
     exam.questions.length,
     isFinite(minutes) ? Math.round(minutes * 10) / 10 : '',
     autoSubmitted ? 'Ya' : 'Tidak'
-  ].concat(answers.map((answer) => answer || '-'), wordCounts, essays.map((text) => safe(text, 20000)));
+  ].concat(answers.map((answer) => answer || '-'), wordCounts, essays.map((text) => safe(text, 20000)),
+    lateMinutes > UAS_LATE_GRACE_MINUTES ? Math.round(lateMinutes * 10) / 10 : '');
 
   // Only the duplicate check and the append run under the lock, so each submission holds it briefly.
   return withLock(() => {

@@ -35,17 +35,18 @@ Tab **UAS** setiap mata kuliah berisi ujian daring berwaktu. Hasilnya masuk ke s
 
 1. Mengisi nama, NIM, kelas (pilihan sesuai mata kuliah), dan **tracking code**, lalu menekan **Mulai ujian**.
 2. Tracking code sebenarnya adalah kode akses: soal baru dikirim dari Apps Script ke browser setelah kode benar. Kode tidak dicatat di spreadsheet. Di halaman, kode ditampilkan bersama nama/NIM selama ujian.
-3. Waktu **40 menit** dihitung sejak pertama kali mulai. Waktu mulai disimpan di Apps Script per NIM, jadi muat ulang halaman, menutup browser, atau pindah perangkat **tidak** mengulang waktu. Draf jawaban disimpan di browser yang sama.
+3. Waktu **40 menit** dihitung sejak pertama kali mulai. Waktu mulai disimpan di Apps Script per NIM, jadi muat ulang halaman, menutup browser, atau pindah perangkat **tidak** mengulang waktu. Sisa waktu di halaman disamakan dengan Apps Script setiap halaman dibuka, kembali ke depan, atau jam perangkat berubah, jadi jam HP yang salah atau diubah tidak menambah waktu (sejak 2026-12-17). Draf jawaban disimpan di browser yang sama.
 4. Kirim manual hanya bisa jika semua pilihan ganda terjawab dan setiap esai berisi **200–500 kata**. Jika waktu habis, jawaban yang ada **terkirim otomatis** apa adanya.
 5. Satu NIM hanya dapat memulai/mengirim UAS satu mata kuliah satu kali. Halaman hanya menampilkan status terkirim.
 
 ### Kolom tab UAS
 
-| Waktu | Nama | NIM | Kelas | Mata Kuliah | Nilai PG | Jumlah Benar | Jumlah Soal PG | Durasi (menit) | Terkirim Otomatis | PG 1 … PG 20 | Jumlah Kata Esai 1–2 | Esai 1–2 |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Waktu | Nama | NIM | Kelas | Mata Kuliah | Nilai PG | Jumlah Benar | Jumlah Soal PG | Durasi (menit) | Terkirim Otomatis | PG 1 … PG 20 | Jumlah Kata Esai 1–2 | Esai 1–2 | Lewat Waktu (menit) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 
 - **Nilai PG** = `Math.round(jumlah benar / 20 × 100)`, dihitung **di Apps Script** dari kunci di `Code.gs`. Esai tidak dinilai; jawaban mentah ditampilkan di kolom Esai.
 - **PG n** berisi huruf jawaban; `-` berarti tidak dijawab (hanya mungkin pada kiriman otomatis).
+- **Lewat Waktu (menit)** terisi jika kiriman masuk lebih dari 3 menit (`UAS_LATE_GRACE_MINUTES`) setelah batas waktu, dihitung dari waktu mulai di Apps Script. Kiriman tetap disimpan, tidak ditolak. Ini tanda untuk diperiksa, bukan bukti curang: koneksi putus atau halaman yang baru dibuka lagi juga membuat kiriman terlambat. Kolom ini ditambahkan 2026-12-17; tab lama otomatis mendapat judul kolomnya pada kiriman berikutnya.
 
 ### Banyak mahasiswa sekaligus
 
