@@ -506,7 +506,7 @@ window.PortalApp = (function () {
 
     function startExamTicker() {
         if (!examTicker) {
-            lastTick = null;
+            lastTick = { wall: Date.now(), mono: performance.now() };
             examTicker = setInterval(tickExams, 1000);
         }
     }
