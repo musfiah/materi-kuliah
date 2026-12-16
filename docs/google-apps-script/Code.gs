@@ -17,8 +17,8 @@ const BASE_HEADERS = ['Waktu', 'Nama', 'NIM', 'Kelas', 'Mata Kuliah', 'Kuis', 'I
 const NIM_COLUMN = 3;
 const QUIZ_ID_COLUMN = 7;
 
-const UAS_DURATION_MINUTES = 30;
-const UAS_ESSAY_MIN_WORDS = 300;
+const UAS_DURATION_MINUTES = 40;
+const UAS_ESSAY_MIN_WORDS = 200;
 const UAS_ESSAY_MAX_WORDS = 500;
 const UAS_BASE_HEADERS = ['Waktu', 'Nama', 'NIM', 'Kelas', 'Mata Kuliah', 'Nilai PG', 'Jumlah Benar', 'Jumlah Soal PG',
   'Durasi (menit)', 'Terkirim Otomatis'];

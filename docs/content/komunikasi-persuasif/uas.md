@@ -25,7 +25,7 @@
 
 ## Alur dan penyimpanan
 
-- Tab UAS (`data/courses/komunikasi-persuasif/exams.js`, `uas.mode: 'online'`) hanya memuat konfigurasi tampilan (30 menit, 20 PG, 2 esai, 300–500 kata). Isi tab UAS sebelumnya (daftar soal latihan) diganti atas permintaan pemilik (2026-12-13); soal latihan tetap di tab Kuis.
+- Tab UAS (`data/courses/komunikasi-persuasif/exams.js`, `uas.mode: 'online'`) hanya memuat konfigurasi tampilan (40 menit, 20 PG, 2 esai, 200–500 kata; diubah dari 30 menit dan 300–500 kata atas permintaan pemilik 2026-12-16). Isi tab UAS sebelumnya (daftar soal latihan) diganti atas permintaan pemilik (2026-12-13); soal latihan tetap di tab Kuis.
 - Soal, kunci, dan tracking code disimpan di `docs/google-apps-script/UasData.gs` (privat, diabaikan Git) dan dikirim ke browser oleh Apps Script setelah tracking code benar. Kunci tidak pernah dikirim ke browser; nilai PG dihitung di Apps Script. Esai tidak dinilai, disimpan mentah.
 - Teks soal disalin sesuai sumber; pemenggalan baris PDF dinormalisasi. Huruf miring pada istilah asing di sumber tidak dipertahankan (soal ditampilkan sebagai teks biasa).
 - Tidak ada gambar di sumber (`pdfimages -list` kosong; render visual setiap halaman diperiksa 2026-12-13): tidak ada aset di `assets/media/`.

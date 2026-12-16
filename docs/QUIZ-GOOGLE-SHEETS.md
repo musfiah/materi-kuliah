@@ -35,8 +35,8 @@ Tab **UAS** setiap mata kuliah berisi ujian daring berwaktu. Hasilnya masuk ke s
 
 1. Mengisi nama, NIM, kelas (pilihan sesuai mata kuliah), dan **tracking code**, lalu menekan **Mulai ujian**.
 2. Tracking code sebenarnya adalah kode akses: soal baru dikirim dari Apps Script ke browser setelah kode benar. Kode tidak dicatat di spreadsheet. Di halaman, kode ditampilkan bersama nama/NIM selama ujian.
-3. Waktu **30 menit** dihitung sejak pertama kali mulai. Waktu mulai disimpan di Apps Script per NIM, jadi muat ulang halaman, menutup browser, atau pindah perangkat **tidak** mengulang waktu. Draf jawaban disimpan di browser yang sama.
-4. Kirim manual hanya bisa jika semua pilihan ganda terjawab dan setiap esai berisi **300–500 kata**. Jika waktu habis, jawaban yang ada **terkirim otomatis** apa adanya.
+3. Waktu **40 menit** dihitung sejak pertama kali mulai. Waktu mulai disimpan di Apps Script per NIM, jadi muat ulang halaman, menutup browser, atau pindah perangkat **tidak** mengulang waktu. Draf jawaban disimpan di browser yang sama.
+4. Kirim manual hanya bisa jika semua pilihan ganda terjawab dan setiap esai berisi **200–500 kata**. Jika waktu habis, jawaban yang ada **terkirim otomatis** apa adanya.
 5. Satu NIM hanya dapat memulai/mengirim UAS satu mata kuliah satu kali. Halaman hanya menampilkan status terkirim.
 
 ### Kolom tab UAS

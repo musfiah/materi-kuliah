@@ -27,10 +27,10 @@ window.PortalData.courses['manajemen-media-penyiaran'].exams = {
         mode: 'online',
         type: 'Ujian Akhir Semester (UAS)',
         title: 'Ujian Akhir Semester — Manajemen Media Penyiaran',
-        durationMinutes: 30,
+        durationMinutes: 40,
         multipleChoiceCount: 20,
         essayCount: 2,
-        essayMinWords: 300,
+        essayMinWords: 200,
         essayMaxWords: 500
     }
 };
